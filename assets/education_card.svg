@@ -112,9 +112,9 @@
 
     <!-- GPA Score & Percentage -->
     <g transform="translate(18, 64)" class="font-sans">
-      <text x="0" y="0" font-size="36" font-weight="800" fill="#f0f6fc">2.67</text>
+      <text x="0" y="0" font-size="36" font-weight="800" fill="#f0f6fc">2.70</text>
       <text x="76" y="-3" font-size="16" font-weight="600" fill="#8b949e">/ 4.0</text>
-      <text x="232" y="-3" font-size="14" font-weight="700" fill="#58a6ff" text-anchor="end">66.75%</text>
+      <text x="232" y="-3" font-size="14" font-weight="700" fill="#58a6ff" text-anchor="end">67.00%</text>
     </g>
 
     <!-- Progress Bar Track -->
