@@ -1,144 +1,135 @@
 <!-- ===================================================================== -->
-<!--                         CTHANHDEV GITHUB PROFILE                      -->
+<!--                    CTHANHDEV — QUANTUM ASCII PROFILE                  -->
+<!--                  Palette: Pastel Sky Blue & Crisp White               -->
 <!-- ===================================================================== -->
 
-<!-- 1. TOP HEADER BANNER -->
+<!-- 1. HERO BANNER: BLOCH SPHERE 3D + PIXEL WORDMARK + WAVE (AUTO THEME) -->
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/quantum-hero-light.svg" />
+    <img src="./assets/quantum-hero-dark.svg" alt="cthanhdev — Quantum ASCII Bloch Sphere Hero" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+<!-- QUICK NAVIGATION & VISITORS -->
 <p align="center">
-  <img src="./assets/header_banner.svg" alt="cthanhdev Cyberpunk Banner" width="100%" />
+  <a href="#-about"><img src="https://img.shields.io/badge/ABOUT-0B1220?style=flat-square&labelColor=0B1220&color=93C5FD" alt="About" /></a>
+  <a href="#-tech-stack"><img src="https://img.shields.io/badge/STACK-0B1220?style=flat-square&labelColor=0B1220&color=BAE6FD" alt="Tech Stack" /></a>
+  <a href="#-education"><img src="https://img.shields.io/badge/EDUCATION-0B1220?style=flat-square&labelColor=0B1220&color=7DD3FC" alt="Education" /></a>
+  <a href="#-projects"><img src="https://img.shields.io/badge/PROJECTS-0B1220?style=flat-square&labelColor=0B1220&color=BFDBFE" alt="Projects" /></a>
+  <a href="#-telemetry"><img src="https://img.shields.io/badge/TELEMETRY-0B1220?style=flat-square&labelColor=0B1220&color=F8FAFC" alt="Telemetry" /></a>
+  <img src="https://komarev.com/ghpvc/?username=cthanhdev&label=VISITORS&color=93C5FD&labelColor=0B1220&style=flat-square" alt="Visitors Count" />
 </p>
 
-<!-- 2. GREETINGS & HEADLINE -->
-<h1 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&duration=3000&pause=1000&color=00F2FE&center=true&vCenter=true&width=560&lines=cthanhdev+here+%F0%9F%94%A5+!;Software+Engineer;Backend+%26+Data+Engineering" alt="Typing Headline" />
-</h1>
+<!-- INTERFERENCE WAVE DIVIDER -->
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-wave-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/quantum-wave-light.svg" />
+    <img src="./assets/quantum-wave-dark.svg" alt="Quantum Interference Wave Divider" width="100%" />
+  </picture>
+</div>
 
-<p align="center">
-  <b>Xin chào 🙏 I'm Phi Cong Thanh (cthanhdev)</b><br/>
-  <i>Crafting robust backend services, scalable architectures &amp; modern digital experiences.</i>
-</p>
-
-<p align="center">
-  <a href="#-about-me"><img src="https://img.shields.io/badge/%F0%9F%92%AB_About-Me-00f2fe?style=flat-square&labelColor=0d1117" alt="About" /></a>
-  <a href="#-education"><img src="https://img.shields.io/badge/%F0%9F%8E%93_Education-3b82f6?style=flat-square&labelColor=0d1117" alt="Education" /></a>
-  <a href="#-languages--tools-i-have-placed-my-hands-on"><img src="https://img.shields.io/badge/%F0%9F%A7%B0_Tech-Stack-6366f1?style=flat-square&labelColor=0d1117" alt="Tech" /></a>
-  <a href="#-github-stats"><img src="https://img.shields.io/badge/%F0%9F%93%8A_GitHub-Stats-10b981?style=flat-square&labelColor=0d1117" alt="Stats" /></a>
-</p>
-
----
-
-<!-- 3. ABOUT ME (TWO-COLUMN LAYOUT WITH ROXY SVG) -->
-<h2 id="-about-me">💫 About Me</h2>
-
-<p>
-  <img src="https://komarev.com/ghpvc/?username=cthanhdev&label=Visitors%20Count&color=00d2ff&style=flat-square" alt="Visitors Count" />
-</p>
+<!-- 2. ABOUT: GIT LOG TERMINAL + ROXY CHARACTER -->
+<h2 id="-about"><code>// ABOUT_&_GIT_LOG</code></h2>
 
 <table border="0" width="100%">
   <tr>
-    <td width="62%" valign="top">
-      <ul>
-        <li>👨‍💻 <b>Backend &amp; Data Engineer</b> with a foundation in <b>Java</b> and enterprise application development.</li>
-        <li>⚙️ <b>Building robust backends</b> with <b>Java</b>, <b>Spring Boot</b>, <b>RESTful APIs</b>, and <b>Microservices</b> architecture.</li>
-        <li>🐘 <b>Data-driven mindset</b>: strong in <b>SQL</b>, <b>PostgreSQL</b>, schema design, query optimization, and data modeling.</li>
-        <li>🔄 <b>Designing data pipelines</b> (<b>ETL/ELT</b>, batch processing) and automation workflows with <b>Python</b>.</li>
-        <li>🌊 <b>Expanding into the data ecosystem</b>: Apache Airflow, Kafka, Spark, and data warehousing concepts.</li>
-        <li>🐳 <b>Embracing DevOps</b> with <b>Docker</b>, containerization, and <b>GitHub Actions</b> CI/CD.</li>
-        <li>🎓 <b>Continuous learner</b>: clean architecture, design patterns, system scalability, and reliable data infrastructure.</li>
-        <li>⚡ <b>Always open to discussions</b>, collaboration, and learning with passion &amp; dedication.</li>
-        <li>🌟 <i>Big fan of anime aesthetics &amp; pixel art magic (Roxy Migurdia vibes)!</i></li>
-      </ul>
-      <br/>
-      <h4>⚡ Follow Me on:</h4>
-      <p>
-        <a href="https://github.com/cthanhdev" target="_blank">
-          <img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-        </a>
-        <a href="mailto:phicongthanh2007@gmail.com" target="_blank">
-          <img src="https://img.shields.io/badge/EMAIL-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-        </a>
-        <a href="https://www.linkedin.com/in/phicongthanh/" target="_blank">
-          <img src="https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-        </a>
-      </p>
+    <td width="64%" valign="middle" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-whoami-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/quantum-whoami-light.svg" />
+        <img src="./assets/quantum-whoami-dark.svg" alt="cthanhdev Git Log Terminal" width="100%" />
+      </picture>
     </td>
-    <td width="38%" align="center" valign="middle">
-      <img src="./assets/roxy_character.svg" alt="Roxy Migurdia Pixel Vector Art" width="280" />
+    <td width="36%" valign="middle" align="center">
+      <img src="./assets/roxy_character.svg" alt="Roxy Migurdia Pixel Vector Art" width="230" />
     </td>
   </tr>
 </table>
 
----
+<!-- 3. BELL-STATE QUANTUM CIRCUIT -->
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-circuit-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/quantum-circuit-light.svg" />
+    <img src="./assets/quantum-circuit-dark.svg" alt="Animated Bell-state Quantum Circuit" width="100%" />
+  </picture>
+</div>
 
-<!-- 3.1 EDUCATION & ACADEMIC BACKGROUND -->
-<h2 id="-education" align="center">🎓 Education &amp; Academic Background</h2>
+<!-- 4. TECH STACK (OFFICIAL SKILL-ICONS · 2-SIDED SEQUENTIAL FLIP) -->
+<h2 id="-tech-stack"><code>// TECH_STACK</code></h2>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-techstack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/quantum-techstack-light.svg" />
+    <img src="./assets/quantum-techstack-dark.svg" alt="cthanhdev Tech Stack — 2-Sided Sequential Flip" width="100%" />
+  </picture>
+</div>
+
+<!-- 5. EDUCATION RECORD -->
+<h2 id="-education"><code>// EDUCATION_RECORD</code></h2>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-education-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/quantum-education-light.svg" />
+    <img src="./assets/quantum-education-dark.svg" alt="HCMCOU Education Card" width="100%" />
+  </picture>
+</div>
+
+<!-- 6. FEATURED PROJECTS -->
+<h2 id="-projects"><code>// FEATURED_PROJECTS</code></h2>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-projects-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/quantum-projects-light.svg" />
+    <img src="./assets/quantum-projects-dark.svg" alt="Featured Projects — Linux & Git Terminal" width="100%" />
+  </picture>
+</div>
+
+<!-- 7. GITHUB TELEMETRY -->
+<h2 id="-telemetry"><code>// TELEMETRY_&_ACTIVITY</code></h2>
 
 <p align="center">
-  <img src="./assets/education_card.svg" alt="Ho Chi Minh City Open University (HCMCOU) Education Card" width="760" />
+  <img src="https://github-stats-extended.vercel.app/api?username=cthanhdev&show_icons=true&hide_border=true&bg_color=0B1220&title_color=93C5FD&icon_color=BAE6FD&text_color=94A3B8" alt="cthanhdev GitHub Stats" height="168" />
+  &nbsp;
+  <img src="https://streak-stats.demolab.com/?user=cthanhdev&hide_border=true&background=0B1220&stroke=2A3A55&ring=93C5FD&fire=BAE6FD&currStreakLabel=93C5FD&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=94A3B8" alt="cthanhdev Streak Stats" height="168" />
 </p>
 
----
-
-<!-- 4. LANGUAGES & TOOLS -->
-<h2 id="-languages--tools-i-have-placed-my-hands-on" align="center">🧰 Languages &amp; Tools I Have Placed My Hands On</h2>
-
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=java,spring,python,postgres,docker,github,linux,bash,vscode,html,css,js,ts,react" alt="Tech Skills Grid" />
+  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=cthanhdev&layout=compact&hide_border=true&bg_color=0B1220&title_color=93C5FD&text_color=94A3B8" alt="Most Used Languages" />
+</p>
+
+<!-- INTERFERENCE WAVE DIVIDER -->
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-wave-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/quantum-wave-light.svg" />
+    <img src="./assets/quantum-wave-dark.svg" alt="Quantum Interference Wave Divider" width="100%" />
+  </picture>
+</div>
+
+<!-- 8. CONNECT -->
+<p align="center">
+  <a href="https://github.com/cthanhdev" target="_blank">
+    <img src="https://img.shields.io/badge/GITHUB_//_cthanhdev-0B1220?style=flat-square&logo=github&logoColor=F8FAFC" alt="GitHub" />
+  </a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/phicongthanh/" target="_blank">
+    <img src="https://img.shields.io/badge/LINKEDIN_//_phicongthanh-0B1220?style=flat-square&logo=linkedin&logoColor=93C5FD" alt="LinkedIn" />
+  </a>
+  &nbsp;
+  <a href="mailto:phicongthanh2007@gmail.com" target="_blank">
+    <img src="https://img.shields.io/badge/EMAIL_//_phicongthanh2007@gmail.com-0B1220?style=flat-square&logo=gmail&logoColor=BAE6FD" alt="Email" />
   </a>
 </p>
 
----
-
-<!-- 5. GITHUB STATS -->
-<h2 id="-github-stats" align="center">📊 GitHub Stats</h2>
-
 <p align="center">
-  <img src="https://github-stats-extended.vercel.app/api?username=cthanhdev&show_icons=true&theme=tokyonight&hide_border=true&title_color=00f2fe&icon_color=38bdf8&text_color=94a3b8&bg_color=0d1117" alt="cthanhdev GitHub Stats" height="180" />
-  &nbsp;
-  <img src="https://streak-stats.demolab.com/?user=cthanhdev&theme=tokyonight&hide_border=true&background=0d1117&ring=00f2fe&fire=00f2fe&currStreakLabel=00f2fe" alt="cthanhdev Streak Stats" height="180" />
-</p>
-
-<p align="center">
-  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=cthanhdev&layout=compact&theme=tokyonight&hide_border=true&title_color=00f2fe&text_color=94a3b8&bg_color=0d1117" alt="Most Used Languages" />
-</p>
-
----
-
-<!-- 6. TECH STACK BADGES -->
-<h2 align="center">💻 Tech Stack</h2>
-
-<p align="center">
-  <!-- Core Backend -->
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white" alt="Spring Boot" />
-  <img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=spring-security&logoColor=white" alt="Spring Security" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <br/>
-  <!-- Databases -->
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/SQL-CC292B?style=for-the-badge&logo=microsoft-sql-server&logoColor=white" alt="SQL" />
-  <br/>
-  <!-- DevOps & Platform -->
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
-  <br/>
-  <!-- Editor & Tools -->
-  <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white" alt="VS Code" />
-</p>
-
----
-
-<!-- 7. DEV QUOTE -->
-<h2 align="center">💬 Words of Wisdom</h2>
-
-<p align="center">
-  <img src="./assets/quote_card.svg" alt="Linus Torvalds Quote: Talk is cheap. Show me the code." width="760" />
-</p>
-
----
-
-<!-- 8. FOOTER SKYLINE BANNER -->
-<p align="center">
-  <img src="./assets/footer_skyline.svg" alt="cthanhdev Footer Skyline" width="100%" />
+  <sub><code>░▒▓█ End of quantum state — Collapse via ↑ scroll █▓▒░</code></sub>
 </p>

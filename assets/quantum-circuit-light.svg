@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 140" width="880" height="140" role="img" aria-label="Animated Bell-state Quantum Circuit (light)">
+  <defs>
+
+    <style>
+      .bg { fill: #F0F7FF; }
+      .frame { fill: none; stroke: #BFDBFE; stroke-width: 1; }
+      .corner { fill: none; stroke: #3B82F6; stroke-width: 2; }
+      .wire { fill: none; stroke: #CBE0F5; stroke-width: 1.5; }
+      .wire-active { fill: none; stroke: #3B82F6; stroke-width: 2; stroke-dasharray: 28 720; stroke-linecap: square; animation: wirePulse 1.6s linear infinite; }
+      .wire-q1 { stroke: #6B9BD2; animation-delay: -0.45s; }
+      .cnot-line { stroke: #6B9BD2; stroke-width: 2; opacity: 0.45; }
+      .cnot-pulse { stroke: #6B9BD2; stroke-width: 2.5; stroke-dasharray: 10 48; animation: verticalPulse 0.9s linear infinite; }
+      .lbl { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1E3A5F; }
+      .sub { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; fill: #5B7A9F; letter-spacing: 0.04em; }
+      .gate-h { fill: #FFFFFF; stroke: #3B82F6; stroke-width: 1.5; animation: gateFlash 1.6s ease-in-out infinite; }
+      .gate-m { fill: #FFFFFF; stroke: #0284C7; stroke-width: 1.5; }
+      .photon0 { fill: #3B82F6; animation: travelX 1.6s cubic-bezier(0.35, 0, 0.65, 1) infinite; }
+      .photon1 { fill: #6B9BD2; animation: travelX 1.6s cubic-bezier(0.35, 0, 0.65, 1) infinite; animation-delay: -0.45s; }
+      @keyframes wirePulse {
+        from { stroke-dashoffset: 748; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes verticalPulse {
+        from { stroke-dashoffset: 58; opacity: 0.25; }
+        50% { opacity: 1; }
+        to { stroke-dashoffset: 0; opacity: 0.25; }
+      }
+      @keyframes gateFlash {
+        0%, 24%, 44%, 100% { fill: #FFFFFF; }
+        32% { fill: #DBEAFE; }
+      }
+      @keyframes travelX {
+        0% { transform: translateX(0px); opacity: 0; }
+        8% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateX(650px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wire-active, .cnot-pulse, .gate-h, .photon0, .photon1 { animation: none; }
+        .photon0 { transform: translateX(260px); opacity: 1; }
+        .photon1 { transform: translateX(420px); opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect class="bg" width="880" height="140" rx="4"/>
+  <rect class="frame" x="0.5" y="0.5" width="879" height="139" rx="4"/>
+  <path class="corner" d="M10 2 H2 V10 M870 2 H878 V10 M2 130 V138 H10 M878 130 V138 H870"/>
+
+  <text class="sub" x="20" y="21">BELL_STATE_CIRCUIT // |Φ+⟩ = (|00⟩ + |11⟩) / √2</text>
+  <text class="sub" x="860" y="21" text-anchor="end">PULSE: 1.6s FAST · LIGHT</text>
+
+  <text class="lbl" x="24" y="59">q₀ |0⟩</text>
+  <line class="wire" x1="88" y1="55" x2="738" y2="55"/>
+  <line class="wire-active" x1="88" y1="55" x2="738" y2="55"/>
+
+  <text class="lbl" x="24" y="105">q₁ |0⟩</text>
+  <line class="wire" x1="88" y1="101" x2="738" y2="101"/>
+  <line class="wire-active wire-q1" x1="88" y1="101" x2="738" y2="101"/>
+
+  <rect class="gate-h" x="218" y="37" width="36" height="36" rx="2"/>
+  <text class="lbl" x="236" y="60" text-anchor="middle" fill="#3B82F6" font-weight="700">H</text>
+  <text class="sub" x="236" y="29" text-anchor="middle" fill="#3B82F6">SUPERPOS</text>
+
+  <line class="cnot-line" x1="398" y1="55" x2="398" y2="101"/>
+  <line class="cnot-pulse" x1="398" y1="55" x2="398" y2="101"/>
+  <circle cx="398" cy="55" r="5" fill="#6B9BD2"/>
+  <circle cx="398" cy="101" r="13" fill="#FFFFFF" stroke="#6B9BD2" stroke-width="1.8"/>
+  <line x1="398" y1="90" x2="398" y2="112" stroke="#6B9BD2" stroke-width="1.8"/>
+  <line x1="387" y1="101" x2="409" y2="101" stroke="#6B9BD2" stroke-width="1.8"/>
+  <text class="sub" x="398" y="128" text-anchor="middle" fill="#6B9BD2">CNOT</text>
+
+  <rect class="gate-m" x="598" y="37" width="36" height="36" rx="2"/>
+  <path d="M607 62 A9 9 0 0 1 625 62" fill="none" stroke="#0284C7" stroke-width="1.5"/>
+  <line x1="616" y1="62" x2="623" y2="48" stroke="#0284C7" stroke-width="1.5"/>
+
+  <rect class="gate-m" x="652" y="83" width="36" height="36" rx="2"/>
+  <path d="M661 108 A9 9 0 0 1 679 108" fill="none" stroke="#0284C7" stroke-width="1.5"/>
+  <line x1="670" y1="108" x2="677" y2="94" stroke="#0284C7" stroke-width="1.5"/>
+
+  <text class="lbl" x="752" y="59" fill="#0284C7">|0⟩ / |1⟩</text>
+  <text class="lbl" x="752" y="105" fill="#0284C7">SYNC</text>
+
+  <rect class="photon0" x="88" y="51" width="8" height="8" rx="1"/>
+  <rect class="photon1" x="88" y="97" width="8" height="8" rx="1"/>
+</svg>

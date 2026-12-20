@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 265" width="540" height="265" role="img" aria-label="cthanhdev Git Log Terminal Card (dark)">
+  <defs>
+    <style>
+      .bg { fill: #0B1220; }
+      .bar { fill: #152033; }
+      .border { fill: none; stroke: #2A3A55; stroke-width: 1; }
+      .sep-line { stroke: #2A3A55; stroke-width: 1; }
+      .corner { fill: none; stroke: #93C5FD; stroke-width: 2; }
+      .title { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #94A3B8; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+      .rail-main { fill: none; stroke: #93C5FD; stroke-width: 1.5; opacity: 0.7; }
+      .rail-branch { fill: none; stroke: #7DD3FC; stroke-width: 1.5; opacity: 0.75; }
+      .prompt { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: #7DD3FC; font-weight: 600; }
+      .cmd { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: #94A3B8; }
+      .cursor { fill: #93C5FD; animation: blink 1.05s steps(1, end) infinite; }
+      .head-dot { animation: headPulse 1.8s ease-in-out infinite; }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes headPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .head-dot { animation: none; opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect class="bg" width="540" height="265" rx="4"/>
+  <rect class="bar" x="0.5" y="0.5" width="539" height="36" rx="4"/>
+  <rect class="bar" x="0.5" y="20" width="539" height="16"/>
+  <line class="sep-line" x1="0" y1="36" x2="540" y2="36"/>
+  <rect class="border" x="0.5" y="0.5" width="539" height="264" rx="4"/>
+  <path class="corner" d="M12 2 H2 V12 M528 2 H538 V12 M2 253 V263 H12 M538 253 V263 H528"/>
+
+  <!-- 3 crisp square pixel dots -->
+  <rect x="16" y="14" width="7" height="7" rx="1" fill="#93C5FD"/>
+  <rect x="28" y="14" width="7" height="7" rx="1" fill="#E2E8F0"/>
+  <rect x="40" y="14" width="7" height="7" rx="1" fill="#7DD3FC"/>
+
+  <text class="title" x="62" y="22">cthanhdev@quantum:~$ git log --oneline --graph</text>
+  <text class="title" x="520" y="22" text-anchor="end">DARK</text>
+
+  <!-- Git commit graph rails -->
+  <line class="rail-main" x1="28" y1="70" x2="28" y2="210"/>
+  <path class="rail-branch" d="M28 126 C28 140 44 138 44 154 C44 170 28 168 28 182"/>
+
+  <circle class="head-dot" cx="28" cy="70" r="3.5" fill="#93C5FD"/>
+  <text class="mono" x="60" y="74" fill="#E2E8F0">a1f9c2e</text>
+  <text class="mono" x="120" y="74" fill="#7DD3FC" font-weight="600">(HEAD -&gt; main)</text>
+  <text class="mono" x="226" y="74" fill="#F8FAFC">Backend &amp; Data Engineer @ HCMCOU</text>
+  <circle cx="28" cy="98" r="3.5" fill="#BAE6FD"/>
+  <text class="mono" x="60" y="102" fill="#E2E8F0">8b3d40a</text>
+  <text class="mono" x="120" y="102" fill="#BAE6FD" font-weight="600">stack:</text>
+  <text class="mono" x="178" y="102" fill="#F8FAFC">Java · Spring Boot · SQL · PostgreSQL</text>
+  <circle cx="28" cy="126" r="3.5" fill="#BFDBFE"/>
+  <text class="mono" x="60" y="130" fill="#E2E8F0">5e72a19</text>
+  <text class="mono" x="120" y="130" fill="#BFDBFE" font-weight="600">(data)</text>
+  <text class="mono" x="172" y="130" fill="#BFDBFE" font-weight="600">pipeline:</text>
+  <text class="mono" x="238" y="130" fill="#F8FAFC">Python ETL/ELT · Airflow · Kafka</text>
+  <circle cx="44" cy="154" r="3.5" fill="#7DD3FC"/>
+  <text class="mono" x="60" y="158" fill="#E2E8F0">3c19f04</text>
+  <text class="mono" x="120" y="158" fill="#7DD3FC" font-weight="600">devops:</text>
+  <text class="mono" x="178" y="158" fill="#94A3B8">Docker · GitHub Actions · Linux</text>
+  <circle cx="28" cy="182" r="3.5" fill="#93C5FD"/>
+  <text class="mono" x="60" y="186" fill="#E2E8F0">2d84e1b</text>
+  <text class="mono" x="120" y="186" fill="#93C5FD" font-weight="600">focus:</text>
+  <text class="mono" x="178" y="186" fill="#94A3B8">Clean arch &amp; query optimization</text>
+  <circle cx="28" cy="210" r="3.5" fill="#E2E8F0"/>
+  <text class="mono" x="60" y="214" fill="#E2E8F0">0c61b90</text>
+  <text class="mono" x="120" y="214" fill="#93C5FD" font-weight="600">(init)</text>
+  <text class="mono" x="172" y="214" fill="#E2E8F0" font-weight="600">motto:</text>
+  <text class="mono" x="238" y="214" fill="#7DD3FC">&quot;Clean systems, sharp pixels.&quot;</text>
+
+  <line class="sep-line" x1="20" y1="231" x2="520" y2="231" stroke-dasharray="4 4"/>
+  <text class="prompt" x="20" y="250">cthanhdev@quantum:~$</text>
+  <text class="cmd" x="168" y="250">git status -s</text>
+  <rect class="cursor" x="266" y="239" width="8" height="13" rx="0"/>
+</svg>

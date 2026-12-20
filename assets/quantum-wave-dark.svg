@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 42" width="880" height="42" role="img" aria-label="Quantum Interference Wave Divider (dark)">
+  <defs>
+    <style>
+      .bg { fill: #0B1220; }
+      .border { fill: none; stroke: #2A3A55; stroke-width: 1; }
+      .wave-c { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #93C5FD; opacity: 0.9; white-space: pre; }
+      .wave-v { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #BFDBFE; opacity: 0.72; white-space: pre; }
+      .frame { opacity: 0; animation: showFrame 2.20s steps(1, end) infinite; }
+      @keyframes showFrame {
+        0% { opacity: 1; }
+        4.1667% { opacity: 0; }
+        100% { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .frame { animation: none; opacity: 0; }
+        .frame:first-of-type { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect class="bg" width="880" height="42" rx="3"/>
+  <rect class="border" x="0.5" y="0.5" width="879" height="41" rx="3"/>
+  <g class="frame" style="animation-delay:0.000s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">███▓▓▒░░.       .░░▒▓███████▓▓▒▒▒▒▒▒░░▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒░░▒▒▒▒▒▒▓▓███████▓▒░░.       .░░▒▓▓██</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">███▓▓▒░░.       .░░▒▓███████▓▓▒▒▒▒▒▒░░▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒░░▒▒▒▒▒▒▓▓███████▓▒░░.       .░░▒▓▓██</text>
+  </g>
+  <g class="frame" style="animation-delay:-2.108s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">██▓▓▒░░.       .░▒▒▓███████▓▓▒▒░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░▒▒▓▓███████▓▒▒░.       .░░▒▓▓█</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">██▓▓▒░░.       .░▒▒▓███████▓▓▒▒░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░▒▒▓▓███████▓▒▒░.       .░░▒▓▓█</text>
+  </g>
+  <g class="frame" style="animation-delay:-2.017s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">█▓▓▒░░.       .░▒▒▓███████▓▓▒▒░░░░░░▒▒▒▓▓▓▓▓▓▓▒▒░░░.......░░░▒▒▓▓▓▓▓▓▓▒▒▒░░░░░░▒▒▓▓███████▓▒▒░.       .░░▒▓▓</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">█▓▓▒░░.       .░▒▒▓███████▓▓▒▒░░░░░░▒▒▒▓▓▓▓▓▓▓▒▒░░░.......░░░▒▒▓▓▓▓▓▓▓▒▒▒░░░░░░▒▒▓▓███████▓▒▒░.       .░░▒▓▓</text>
+  </g>
+  <g class="frame" style="animation-delay:-1.925s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">▓▓▒░░.       .░▒▒▓███████▓▓▒░░....░░▒▒▓▓▓███▓▓▓▒░░...   ...░░▒▓▓▓███▓▓▓▒▒░░....░░▒▓▓███████▓▒▒░.       .░░▒▓</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">▓▓▒░░.       .░▒▒▓███████▓▓▒░░....░░▒▒▓▓▓███▓▓▓▒░░...   ...░░▒▓▓▓███▓▓▓▒▒░░....░░▒▓▓███████▓▒▒░.       .░░▒▓</text>
+  </g>
+  <g class="frame" style="animation-delay:-1.833s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">▓▒░░.       .░▒▒▓███████▓▒▒░░.....░░▒▒▓██████▓▓▒░░..     ..░░▒▓▓██████▓▒▒░░.....░░▒▒▓███████▓▒▒░.       .░░▒</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">▓▒░░.       .░▒▒▓███████▓▒▒░░.....░░▒▒▓██████▓▓▒░░..     ..░░▒▓▓██████▓▒▒░░.....░░▒▒▓███████▓▒▒░.       .░░▒</text>
+  </g>
+  <g class="frame" style="animation-delay:-1.742s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">▒░░.       .░▒▒▓███████▓▒▒░...  ..░░▒▓▓██████▓▓▒░░.       .░░▒▓▓██████▓▓▒░░..  ...░▒▒▓███████▓▒▒░.       .░░</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">▒░░.       .░▒▒▓███████▓▒▒░...  ..░░▒▓▓██████▓▓▒░░.       .░░▒▓▓██████▓▓▒░░..  ...░▒▒▓███████▓▒▒░.       .░░</text>
+  </g>
+  <g class="frame" style="animation-delay:-1.650s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">░░.       .░▒▒▓███████▓▒▒░..     ..░▒▓▓███████▓▒░░.       .░░▒▓███████▓▓▒░..     ..░▒▒▓███████▓▒▒░.       .░</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">░░.       .░▒▒▓███████▓▒▒░..     ..░▒▓▓███████▓▒░░.       .░░▒▓███████▓▓▒░..     ..░▒▒▓███████▓▒▒░.       .░</text>
+  </g>
+  <g class="frame" style="animation-delay:-1.558s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">░.       .░▒▒▓███████▓▒▒░..      .░░▒▓▓██████▓▓▒░░.       .░░▒▓▓██████▓▓▒░░.      ..░▒▒▓███████▓▒▒░.       .</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">░.       .░▒▒▓███████▓▒▒░..      .░░▒▓▓██████▓▓▒░░.       .░░▒▓▓██████▓▓▒░░.      ..░▒▒▓███████▓▒▒░.       .</text>
+  </g>
+  <g class="frame" style="animation-delay:-1.467s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">.       .░▒▒▓███████▓▒▒░..      ..░░▒▒▓▓█████▓▓▒░░..     ..░░▒▓▓█████▓▓▒▒░░..      ..░▒▒▓███████▓▒▒░.       </text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">.       .░▒▒▓███████▓▒▒░..      ..░░▒▒▓▓█████▓▓▒░░..     ..░░▒▓▓█████▓▓▒▒░░..      ..░▒▒▓███████▓▒▒░.       </text>
+  </g>
+  <g class="frame" style="animation-delay:-1.375s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">       .░▒▒▓███████▓▒▒░..       ..░░▒▒▓▓▓██▓▓▓▒▒░░.... ....░░▒▒▓▓▓██▓▓▓▒▒░░..       ..░▒▒▓███████▓▒▒░.      </text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">       .░▒▒▓███████▓▒▒░..       ..░░▒▒▓▓▓██▓▓▓▒▒░░.... ....░░▒▒▓▓▓██▓▓▓▒▒░░..       ..░▒▒▓███████▓▒▒░.      </text>
+  </g>
+  <g class="frame" style="animation-delay:-1.283s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">     ..░▒▒▓███████▓▒▒░..       ..░░░▒▒▒▓▓▓▓▓▓▒▒▒░░░░.....░░░░▒▒▒▓▓▓▓▓▓▒▒▒░░░..       ..░▒▒▓███████▓▒▒░..    </text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">     ..░▒▒▓███████▓▒▒░..       ..░░░▒▒▒▓▓▓▓▓▓▒▒▒░░░░.....░░░░▒▒▒▓▓▓▓▓▓▒▒▒░░░..       ..░▒▒▓███████▓▒▒░..    </text>
+  </g>
+  <g class="frame" style="animation-delay:-1.192s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">    ..░▒▒▓███████▓▒▒░.       ...░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░...       .░▒▒▓███████▓▒▒░..   </text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">    ..░▒▒▓███████▓▒▒░.       ...░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░...       .░▒▒▓███████▓▒▒░..   </text>
+  </g>
+  <g class="frame" style="animation-delay:-1.100s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">   ..░▒▒▓███████▓▒▒░.       ..░░░░░░▒▒░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░▒▒░░░░░░..       .░▒▒▓███████▓▒▒░..  </text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">   ..░▒▒▓███████▓▒▒░.       ..░░░░░░▒▒░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░▒▒░░░░░░..       .░▒▒▓███████▓▒▒░..  </text>
+  </g>
+  <g class="frame" style="animation-delay:-1.008s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">  ..░▒▒▓███████▓▒░░.       ..░░▒▒▒▒▒░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒▒▒▒░░..       .░░▒▓███████▓▒▒░.. </text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">  ..░▒▒▓███████▓▒░░.       ..░░▒▒▒▒▒░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒▒▒▒░░..       .░░▒▓███████▓▒▒░.. </text>
+  </g>
+  <g class="frame" style="animation-delay:-0.917s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18"> ..░▒▒▓███████▓▒░░.       ..░░▒▒▒▒▒▒░░░.......░░▒▒▒▓▓▓▓▓▓▓▒▒▒░░.......░░░▒▒▒▒▒▒░░..       .░░▒▓███████▓▒▒░..</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33"> ..░▒▒▓███████▓▒░░.       ..░░▒▒▒▒▒▒░░░.......░░▒▒▒▓▓▓▓▓▓▓▒▒▒░░.......░░░▒▒▒▒▒▒░░..       .░░▒▓███████▓▒▒░..</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.825s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">..░▒▒▓███████▓▒░░.       ..░▒▒▓▓▓▓▒▒░░...   ...░▒▒▓▓▓███▓▓▓▒▒░...   ...░░▒▒▓▓▓▓▒▒░..       .░░▒▓███████▓▒▒░.</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">..░▒▒▓███████▓▒░░.       ..░▒▒▓▓▓▓▒▒░░...   ...░▒▒▓▓▓███▓▓▓▒▒░...   ...░░▒▒▓▓▓▓▒▒░..       .░░▒▓███████▓▒▒░.</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.733s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">.░▒▒▓███████▓▒░░.       .░░▒▒▓▓▓▓▓▒▒░░.      ..░▒▒▓▓█████▓▓▒▒░..      .░░▒▒▓▓▓▓▓▒▒░░.       .░░▒▓███████▓▒▒░</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">.░▒▒▓███████▓▒░░.       .░░▒▒▓▓▓▓▓▒▒░░.      ..░▒▒▓▓█████▓▓▒▒░..      .░░▒▒▓▓▓▓▓▒▒░░.       .░░▒▓███████▓▒▒░</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.642s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">░▒▒▓███████▓▒░░.       .░░▒▓▓▓██▓▓▒▒░..      ..░▒▒▓███████▓▒▒░..      ..░▒▒▓▓██▓▓▓▒░░.       .░░▒▓███████▓▒▒</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">░▒▒▓███████▓▒░░.       .░░▒▓▓▓██▓▓▒▒░..      ..░▒▒▓███████▓▒▒░..      ..░▒▒▓▓██▓▓▓▒░░.       .░░▒▓███████▓▒▒</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.550s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">▒▒▓███████▓▒░░.       .░░▒▓▓█████▓▓▒░..       .░▒▒▓███████▓▒▒░.       ..░▒▓▓█████▓▓▒░░.       .░░▒▓███████▓▒</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">▒▒▓███████▓▒░░.       .░░▒▓▓█████▓▓▒░..       .░▒▒▓███████▓▒▒░.       ..░▒▓▓█████▓▓▒░░.       .░░▒▓███████▓▒</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.458s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">▒▓███████▓▒░░.       .░░▒▓▓██████▓▒▒░..      ..░▒▒▓███████▓▒▒░..      ..░▒▒▓██████▓▓▒░░.       .░░▒▓███████▓</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">▒▓███████▓▒░░.       .░░▒▓▓██████▓▒▒░..      ..░▒▒▓███████▓▒▒░..      ..░▒▒▓██████▓▓▒░░.       .░░▒▓███████▓</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.367s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">▓███████▓▒░░.       .░░▒▓▓██████▓▓▒▒░░..     ..░▒▒▓▓█████▓▓▒▒░..     ..░░▒▒▓▓██████▓▓▒░░.       .░░▒▓███████</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">▓███████▓▒░░.       .░░▒▓▓██████▓▓▒▒░░..     ..░▒▒▓▓█████▓▓▒▒░..     ..░░▒▒▓▓██████▓▓▒░░.       .░░▒▓███████</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.275s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">███████▓▒░░.       .░░▒▓▓███████▓▓▒▒░░...  ...░░▒▒▓▓▓▓█▓▓▓▓▒▒░░...  ...░░▒▒▓▓███████▓▓▒░░.       .░░▒▓██████</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">███████▓▒░░.       .░░▒▓▓███████▓▓▒▒░░...  ...░░▒▒▓▓▓▓█▓▓▓▓▒▒░░...  ...░░▒▒▓▓███████▓▓▒░░.       .░░▒▓██████</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.183s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">█████▓▓▒░░.       .░░▒▓▓███████▓▓▒▒▒░░░......░░░▒▒▒▒▓▓▓▓▓▒▒▒▒░░░......░░░▒▒▒▓▓███████▓▓▒░░.       .░░▒▓▓████</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">█████▓▓▒░░.       .░░▒▓▓███████▓▓▒▒▒░░░......░░░▒▒▒▒▓▓▓▓▓▒▒▒▒░░░......░░░▒▒▒▓▓███████▓▓▒░░.       .░░▒▓▓████</text>
+  </g>
+  <g class="frame" style="animation-delay:-0.092s;">
+    <text class="wave-c" xml:space="preserve" x="12" y="18">████▓▓▒░░.       .░░▒▓███████▓▓▓▒▒▒▒░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒▒▒▓▓▓███████▓▒░░.       .░░▒▓▓███</text>
+    <text class="wave-v" xml:space="preserve" x="12" y="33">████▓▓▒░░.       .░░▒▓███████▓▓▓▒▒▒▒░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒▒▒▓▓▓███████▓▒░░.       .░░▒▓▓███</text>
+  </g>
+</svg>

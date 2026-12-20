@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img" aria-label="cthanhdev Featured Projects Linux Git Terminal (light)">
+  <defs>
+    <style>
+      .bg { fill: #F0F7FF; }
+      .bar { fill: #FFFFFF; }
+      .border { fill: none; stroke: #BFDBFE; stroke-width: 1; }
+      .sep-line { stroke: #BFDBFE; stroke-width: 1; }
+      .corner { fill: none; stroke: #3B82F6; stroke-width: 2; }
+      .title { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #5B7A9F; }
+      .sub-cmd { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; fill: #5B7A9F; letter-spacing: 0.03em; }
+      .perm { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.5px; fill: #5B7A9F; }
+      .status-lbl { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; }
+      .repo-name { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; }
+      .desc { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: #5B7A9F; }
+      .meta { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; }
+      .tag-txt { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em; }
+      .prompt { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: #0284C7; font-weight: 600; }
+      .cmd { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: #5B7A9F; }
+      .cursor { fill: #3B82F6; animation: blink 1.05s steps(1, end) infinite; }
+      .live-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .live-dot { animation: none; opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect class="bg" width="880" height="330" rx="4"/>
+  <rect class="bar" x="0.5" y="0.5" width="879" height="34" rx="4"/>
+  <rect class="bar" x="0.5" y="18" width="879" height="16"/>
+  <line class="sep-line" x1="0" y1="34" x2="880" y2="34"/>
+  <rect class="border" x="0.5" y="0.5" width="879" height="329" rx="4"/>
+  <path class="corner" d="M12 2 H2 V12 M868 2 H878 V12 M2 318 V328 H12 M878 318 V328 H868"/>
+
+  <!-- 3 square pixel dots -->
+  <rect x="16" y="13" width="7" height="7" rx="1" fill="#60A5FA"/>
+  <rect x="28" y="13" width="7" height="7" rx="1" fill="#64748B"/>
+  <rect x="40" y="13" width="7" height="7" rx="1" fill="#0284C7"/>
+
+  <text class="title" x="62" y="21">cthanhdev@quantum:~/projects$ ls -la &amp;&amp; git branch -v</text>
+  <text class="title" x="860" y="21" text-anchor="end">THEME: LIGHT</text>
+
+  <!-- Linux directory summary line -->
+  <text class="sub-cmd" x="22" y="57">total 4 · // FEATURED_PROJECTS · HEAD → main [ACTIVE: 3 | OPEN_SLOT: 1]</text>
+  <text class="sub-cmd" x="858" y="57" text-anchor="end" fill="#3B82F6">[EDIT PLACEHOLDERS IN GENERATOR]</text>
+
+  <g transform="translate(20, 74)">
+    <rect width="412" height="100" rx="3" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+    <path d="M8 1 H1 V8 M404 1 H411 V8 M1 92 V99 H8 M411 92 V99 H404" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="perm" x="14" y="20">drwxr-xr-x</text>
+    <rect class="live-dot" x="332" y="13" width="6" height="6" rx="1" fill="#0284C7"/>
+    <text class="status-lbl" x="398" y="20" text-anchor="end" fill="#0284C7">ACTIVE</text>
+    <text class="repo-name" x="14" y="40" fill="#1E3A5F">./quantum-ascii-readme</text>
+    <text class="desc" x="14" y="57">Procedural 3D Bloch Sphere, Bell-state circuit</text>
+    <text class="desc" x="14" y="71">and ASCII/pixel SVG pack (zero JS).</text>
+    <rect x="14" y="83" width="7" height="7" rx="1" fill="#3B82F6"/>
+    <text class="meta" x="26" y="90" fill="#1E3A5F">SVG / PS1</text>
+    <text class="meta" x="112" y="90" fill="#0284C7">git:main</text>
+    <rect x="288" y="79" width="52" height="15" rx="2" fill="#F0F7FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text class="tag-txt" x="314" y="90" text-anchor="middle" fill="#3B82F6">ASCII</text>
+    <rect x="345" y="79" width="53" height="15" rx="2" fill="#F0F7FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text class="tag-txt" x="371" y="90" text-anchor="middle" fill="#5B7A9F">SVG</text>
+  </g>
+  <g transform="translate(448, 74)">
+    <rect width="412" height="100" rx="3" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+    <path d="M8 1 H1 V8 M404 1 H411 V8 M1 92 V99 H8 M411 92 V99 H404" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+    <text class="perm" x="14" y="20">drwxr-xr-x</text>
+    <rect x="332" y="13" width="6" height="6" rx="1" fill="#64748B"/>
+    <text class="status-lbl" x="398" y="20" text-anchor="end" fill="#64748B">BUILDING</text>
+    <text class="repo-name" x="14" y="40" fill="#1E3A5F">./spring-backend-api</text>
+    <text class="desc" x="14" y="57">RESTful backend service built with Spring Boot,</text>
+    <text class="desc" x="14" y="71">PostgreSQL schema design &amp; Docker Compose.</text>
+    <rect x="14" y="83" width="7" height="7" rx="1" fill="#2563EB"/>
+    <text class="meta" x="26" y="90" fill="#1E3A5F">Java</text>
+    <text class="meta" x="112" y="90" fill="#3B82F6">git:feat/api</text>
+    <rect x="288" y="79" width="52" height="15" rx="2" fill="#F0F7FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text class="tag-txt" x="314" y="90" text-anchor="middle" fill="#60A5FA">SPRING</text>
+    <rect x="345" y="79" width="53" height="15" rx="2" fill="#F0F7FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text class="tag-txt" x="371" y="90" text-anchor="middle" fill="#5B7A9F">DOCKER</text>
+  </g>
+  <g transform="translate(20, 186)">
+    <rect width="412" height="100" rx="3" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+    <path d="M8 1 H1 V8 M404 1 H411 V8 M1 92 V99 H8 M411 92 V99 H404" fill="none" stroke="#6B9BD2" stroke-width="1.5"/>
+    <text class="perm" x="14" y="20">drwxr-xr-x</text>
+    <rect x="332" y="13" width="6" height="6" rx="1" fill="#6B9BD2"/>
+    <text class="status-lbl" x="398" y="20" text-anchor="end" fill="#6B9BD2">LAB</text>
+    <text class="repo-name" x="14" y="40" fill="#1E3A5F">./python-etl-pipeline</text>
+    <text class="desc" x="14" y="57">Batch ETL/ELT workflow automating extraction,</text>
+    <text class="desc" x="14" y="71">transformation &amp; loading into PostgreSQL.</text>
+    <rect x="14" y="83" width="7" height="7" rx="1" fill="#60A5FA"/>
+    <text class="meta" x="26" y="90" fill="#1E3A5F">Python</text>
+    <text class="meta" x="112" y="90" fill="#6B9BD2">git:data/etl</text>
+    <rect x="288" y="79" width="52" height="15" rx="2" fill="#F0F7FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text class="tag-txt" x="314" y="90" text-anchor="middle" fill="#6B9BD2">ETL</text>
+    <rect x="345" y="79" width="53" height="15" rx="2" fill="#F0F7FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text class="tag-txt" x="371" y="90" text-anchor="middle" fill="#5B7A9F">AIRFLOW</text>
+  </g>
+  <g transform="translate(448, 186)">
+    <rect width="412" height="100" rx="3" fill="#F0F7FF" stroke="#BFDBFE" stroke-width="1" stroke-dasharray="5 4"/>
+    <text class="perm" x="14" y="21">drwx------</text>
+    <text class="status-lbl" x="398" y="21" text-anchor="end" fill="#5B7A9F">OPEN</text>
+    <text class="repo-name" x="14" y="42" fill="#5B7A9F">+ [ADD_PROJECT_SLOT]</text>
+    <text class="desc" x="14" y="60">Reserved slot for your next open-source repo,</text>
+    <text class="desc" x="14" y="74">Kafka/Spark lab or Backend case study.</text>
+    <text class="meta" x="14" y="91" fill="#5B7A9F">git checkout -b next-project</text>
+  </g>
+
+  <line class="sep-line" x1="20" y1="298" x2="860" y2="298" stroke-dasharray="4 4"/>
+  <text class="prompt" x="20" y="317">cthanhdev@quantum:~/projects$</text>
+  <text class="cmd" x="232" y="317">git status --short</text>
+  <rect class="cursor" x="366" y="306" width="8" height="13" rx="0"/>
+  <text class="sub-cmd" x="860" y="317" text-anchor="end">branch: main · clean</text>
+</svg>
