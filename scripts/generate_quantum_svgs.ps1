@@ -412,7 +412,7 @@ $glowDef
 
   <rect class="gate-h" x="218" y="37" width="36" height="36" rx="2"/>
   <text class="lbl" x="236" y="60" text-anchor="middle" fill="$($t.cyan)" font-weight="700">H</text>
-  <text class="sub" x="236" y="29" text-anchor="middle" fill="$($t.cyan)">SUPERPOS</text>
+  <text class="sub" x="236" y="86" text-anchor="middle" fill="$($t.cyan)">SUPERPOS</text>
 
   <line class="cnot-line" x1="398" y1="55" x2="398" y2="101"/>
   <line class="cnot-pulse" x1="398" y1="55" x2="398" y2="101"/>
@@ -907,18 +907,31 @@ $($cardSb.ToString().TrimEnd())
 "@
 }
 
-function Get-ScopedSkillIconSvg {
+function Get-ColouredIconSvg {
     param(
         [string]$FileName,
         [string]$Prefix,
-        [int]$Size
+        [int]$Size,
+        [string]$FallbackViewBox = "0 0 100 100"
     )
-    $path = Join-Path (Join-Path $PSScriptRoot "skill-icons") $FileName
+    $path = Join-Path (Join-Path $PSScriptRoot "coloured-icons") $FileName
     $raw = [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
-    # Strip outer <svg ...> and </svg>, keep inner artwork cleanly inside nested scaled <svg>
+    # Remove XML declaration / comments if present
+    $raw = [regex]::Replace($raw, '^\s*<\?xml[^>]*\?>', '')
+    $raw = [regex]::Replace($raw, '<!--.*?-->', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+    $vbMatch = [regex]::Match($raw, 'viewBox="([^"]+)"')
+    $vb = if ($vbMatch.Success) { $vbMatch.Groups[1].Value } else { $FallbackViewBox }
+
     $inner = [regex]::Replace($raw, '^\s*<svg[^>]*>', '')
     $inner = [regex]::Replace($inner, '</svg>\s*$', '')
-    # Namespace any id="" and url(#...) / href="#..." to avoid collisions across 9 icons
+
+    # Strip Inkscape / Sodipodi editor metadata & undeclared namespace attributes
+    $inner = [regex]::Replace($inner, '(?s)<metadata\b[^>]*>.*?</metadata>', '')
+    $inner = [regex]::Replace($inner, '(?s)<sodipodi:namedview\b[^>]*/>', '')
+    $inner = [regex]::Replace($inner, '(?s)<sodipodi:namedview\b[^>]*>.*?</sodipodi:namedview>', '')
+    $inner = [regex]::Replace($inner, '\s+(?:sodipodi|inkscape|dc|cc|rdf|xlink):[A-Za-z0-9_-]+="[^"]*"', '')
+
+    # Namespace all IDs / url(#...) / href="#..." to prevent collisions
     $idMatches = [regex]::Matches($inner, 'id="([^"]+)"')
     $seen = @{}
     foreach ($m in $idMatches) {
@@ -932,67 +945,126 @@ function Get-ScopedSkillIconSvg {
             $inner = [regex]::Replace($inner, "href=""#$escOld""", "href=""#$newId""")
         }
     }
-    return "<svg x=""0"" y=""0"" width=""$Size"" height=""$Size"" viewBox=""0 0 256 256"">$inner</svg>"
+    return "<svg x=""6"" y=""6"" width=""$Size"" height=""$Size"" viewBox=""$vb"" preserveAspectRatio=""xMidYMid meet"">$inner</svg>"
 }
 
 function Build-TechStackSvg {
     param([string]$ThemeName)
     $t = $Themes[$ThemeName]
     $themeUpper = $ThemeName.ToUpper()
-    $red   = $t.red
-    $amber = $t.amber
-    $suffix = if ($ThemeName -eq "dark") { "Dark" } else { "Light" }
+    $inv = [System.Globalization.CultureInfo]::InvariantCulture
+    $badgeBg = if ($ThemeName -eq "dark") { "#F8FAFC" } else { "#FFFFFF" }
+    $badgeBorder = if ($ThemeName -eq "dark") { "#93C5FD" } else { "#60A5FA" }
+    $starCol = if ($ThemeName -eq "dark") { "#BAE6FD" } else { "#93C5FD" }
+    $shipBody = if ($ThemeName -eq "dark") { "#F8FAFC" } else { "#1E3A5F" }
+    $shipWing = $t.cyan
+    $laserCol = if ($ThemeName -eq "dark") { "#F8FAFC" } else { "#2563EB" }
+    $laserGlow = $t.cyan
 
-    # Official tandpfun/skill-icons SVG files + exact brand back-face colors
+    # 9 icons sourced directly from https://github.com/dheereshag/coloured-icons
     $items = @(
-        @{ id = "java";     label = "JAVA";     backTxt = "JAVA";   file = "Java-$suffix.svg";       brand = "#F58219"; txtCol = "#0D1117"; corner = "#FFFFFF" },
-        @{ id = "spring";   label = "SPRING";   backTxt = "SPRING"; file = "Spring-$suffix.svg";     brand = "#6DB33F"; txtCol = "#0D1117"; corner = "#FFFFFF" },
-        @{ id = "python";   label = "PYTHON";   backTxt = "PYTHON"; file = "Python-$suffix.svg";     brand = "#3776AB"; txtCol = "#FFD43B"; corner = "#FFD43B" },
-        @{ id = "postgres"; label = "POSTGRES"; backTxt = "PSQL";   file = "PostgreSQL-$suffix.svg"; brand = "#336791"; txtCol = "#FFFFFF"; corner = "#7FC8F8" },
-        @{ id = "docker";   label = "DOCKER";   backTxt = "DOCKER"; file = "Docker.svg";             brand = "#2496ED"; txtCol = "#FFFFFF"; corner = "#FFFFFF" },
-        @{ id = "github";   label = "GITHUB";   backTxt = "GITHUB"; file = "Github-$suffix.svg";     brand = "#334155"; txtCol = "#F8FAFC"; corner = "#BAE6FD" },
-        @{ id = "linux";    label = "LINUX";    backTxt = "LINUX";  file = "Linux-$suffix.svg";      brand = "#FCC624"; txtCol = "#0D1117"; corner = "#0D1117" },
-        @{ id = "bash";     label = "BASH";     backTxt = "BASH";   file = "Bash-$suffix.svg";       brand = "#4EAA25"; txtCol = "#0D1117"; corner = "#FFFFFF" },
-        @{ id = "vscode";   label = "VSCODE";   backTxt = "VSCODE"; file = "VSCode-$suffix.svg";     brand = "#007ACC"; txtCol = "#FFFFFF"; corner = "#BAE6FD" }
+        @{ id = "java";     label = "JAVA";   file = "java.svg";       vb = "0 0 256 346" }
+        @{ id = "spring";   label = "SPRING"; file = "spring.svg";     vb = "0 0 767.8 768" }
+        @{ id = "python";   label = "PYTHON"; file = "python.svg";     vb = "0 0 256 255" }
+        @{ id = "postgres"; label = "PSQL";   file = "postgresql.svg"; vb = "0 0 256 264" }
+        @{ id = "docker";   label = "DOCKER"; file = "docker.svg";     vb = "20.7 244.9 600.3 154.7" }
+        @{ id = "github";   label = "GITHUB"; file = "github.svg";     vb = "0 0 98 96" }
+        @{ id = "linux";    label = "ARCH";   file = "archlinux.svg";  vb = "0 0 100 100" }
+        @{ id = "bash";     label = "BASH";   file = "bash.svg";       vb = "0 0 100 100" }
+        @{ id = "vscode";   label = "VSCODE"; file = "vscode.svg";     vb = "0 0 128 128" }
     )
 
     $count = $items.Count
-    $tileSize = 72
-    $gap = 18
-    $totalW = $count * $tileSize + ($count - 1) * $gap
-    $startX = [int]((880 - $totalW) / 2)
-    $startY = 54
-    $durS = 9.0
-    $inv = [System.Globalization.CultureInfo]::InvariantCulture
+    $durS = 9.9
+    $laneSpacing = 88
+    $startCenterX = 88
+    $badgeSize = 46
+    $iconSize = 34
+    $targetBaseY = 58
+    $halfBadge = $badgeSize / 2
 
-    $tilesSb = New-Object System.Text.StringBuilder
+    # Crisp pixel starfield background
+    $stars = @(
+        @(42,58,2), @(118,84,2), @(204,52,2), @(290,96,2), @(378,60,2),
+        @(464,88,2), @(548,54,2), @(638,94,2), @(724,62,2), @(812,86,2),
+        @(74,148,2), @(162,172,2), @(248,136,2), @(342,168,2), @(428,142,2),
+        @(518,176,2), @(604,138,2), @(692,166,2), @(784,144,2), @(842,188,2)
+    )
+    $starsSb = New-Object System.Text.StringBuilder
+    for ($si = 0; $si -lt $stars.Count; $si++) {
+        $st = $stars[$si]
+        $sd = (($si % 5) * 0.45).ToString("0.00", $inv)
+        [void]$starsSb.AppendLine("  <rect class=""star"" style=""animation-delay:${sd}s;"" x=""$($st[0])"" y=""$($st[1])"" width=""$($st[2])"" height=""$($st[2])"" fill=""$starCol""/>")
+    }
+
+    # Build ship keyframe path sweeping smoothly across all 9 lanes (0..8)
+    $shipKfSb = New-Object System.Text.StringBuilder
+    for ($i = 0; $i -lt $count; $i++) {
+        $cx = $startCenterX + $i * $laneSpacing
+        $pArrive = ((($i * 1.0 + 0.30) / $durS) * 100.0).ToString("0.00", $inv)
+        $pHold   = ((($i * 1.0 + 0.72) / $durS) * 100.0).ToString("0.00", $inv)
+        [void]$shipKfSb.AppendLine("        ${pArrive}% { transform: translateX(${cx}px); }")
+        [void]$shipKfSb.AppendLine("        ${pHold}% { transform: translateX(${cx}px); }")
+    }
+
+    # Build 9 falling target icons + pixel explosion bursts synced with ship hits
+    $targetsSb = New-Object System.Text.StringBuilder
+    $cssAnimSb = New-Object System.Text.StringBuilder
     for ($i = 0; $i -lt $count; $i++) {
         $item = $items[$i]
-        $tx = $startX + $i * ($tileSize + $gap)
-        $delayS = ($i * 0.72).ToString("0.00", $inv)
-        $midX = $tx + ($tileSize / 2)
-        $labelY = $startY + $tileSize + 20
-        $iconXml = Get-ScopedSkillIconSvg -FileName $item.file -Prefix "si_${ThemeName}_$($item.id)" -Size $tileSize
+        $cx = $startCenterX + $i * $laneSpacing
+        $bx = $cx - $halfBadge
+        $iconXml = Get-ColouredIconSvg -FileName $item.file -Prefix "ci_${ThemeName}_$($item.id)" -Size $iconSize -FallbackViewBox $item.vb
 
-        [void]$tilesSb.AppendLine("  <g transform=""translate($tx, $startY)"">")
-        [void]$tilesSb.AppendLine("    <g class=""flip-wrap"" style=""animation-delay:${delayS}s;"">")
-        # Front face: Official skill-icons SVG logo
-        [void]$tilesSb.AppendLine("      <g class=""face-front"" style=""animation-delay:${delayS}s;"">")
-        [void]$tilesSb.AppendLine("        $iconXml")
-        [void]$tilesSb.AppendLine("      </g>")
-        # Back face: Solid official brand color card
-        [void]$tilesSb.AppendLine("      <g class=""face-back"" style=""animation-delay:${delayS}s;"">")
-        [void]$tilesSb.AppendLine("        <rect width=""$tileSize"" height=""$tileSize"" rx=""17"" fill=""$($item.brand)""/>")
-        [void]$tilesSb.AppendLine("        <path d=""M14 5 H5 V14 M58 5 H67 V14 M5 58 V67 H14 M67 58 V67 H58"" fill=""none"" stroke=""$($item.corner)"" stroke-width=""1.8"" opacity=""0.8""/>")
-        [void]$tilesSb.AppendLine("        <text x=""36"" y=""40"" text-anchor=""middle"" font-family=""JetBrains Mono, ui-monospace, Consolas, monospace"" font-size=""11.5"" font-weight=""800"" letter-spacing=""0.06em"" fill=""$($item.txtCol)"">$($item.backTxt)</text>")
-        [void]$tilesSb.AppendLine("      </g>")
-        [void]$tilesSb.AppendLine("    </g>")
-        [void]$tilesSb.AppendLine("  </g>")
-        [void]$tilesSb.AppendLine("  <text class=""stack-lbl"" style=""animation-delay:${delayS}s;"" x=""$midX"" y=""$labelY"" text-anchor=""middle"">$($item.label)</text>")
+        # Timing: target i falls continuously and gets HIT right at tHit = i*1.0 + 0.56s
+        $tHit    = $i * 1.0 + 0.56
+        $pPre    = ([Math]::Max(0.0, (($tHit - 0.12) / $durS) * 100.0)).ToString("0.00", $inv)
+        $pHit    = (($tHit / $durS) * 100.0).ToString("0.00", $inv)
+        $pBoom   = ((($tHit + 0.24) / $durS) * 100.0).ToString("0.00", $inv)
+        $pReset  = ([Math]::Min(99.5, (($tHit + 0.32) / $durS) * 100.0)).ToString("0.00", $inv)
+        $pBack   = ([Math]::Min(99.9, (($tHit + 0.65) / $durS) * 100.0)).ToString("0.00", $inv)
+
+        [void]$cssAnimSb.AppendLine(@"
+      @keyframes targetFall_$i {
+        0%       { transform: translateY(0px) scale(1); opacity: 1; }
+        ${pPre}% { transform: translateY(56px) scale(1); opacity: 1; }
+        ${pHit}% { transform: translateY(62px) scale(1.16); opacity: 1; }
+        ${pBoom}% { transform: translateY(62px) scale(0.05); opacity: 0; }
+        ${pReset}% { transform: translateY(-10px) scale(0.9); opacity: 0; }
+        ${pBack}% { transform: translateY(0px) scale(1); opacity: 1; }
+        100%     { transform: translateY(0px) scale(1); opacity: 1; }
+      }
+      @keyframes sparkPop_$i {
+        0%, ${pPre}% { opacity: 0; transform: scale(0.2); }
+        ${pHit}%     { opacity: 1; transform: scale(1); }
+        ${pBoom}%    { opacity: 0; transform: scale(2.2); }
+        100%         { opacity: 0; transform: scale(0.2); }
+      }
+      .t-drop-$i { transform-box: fill-box; transform-origin: center; animation: targetFall_$i ${durS}s linear infinite; }
+      .t-boom-$i { transform-box: fill-box; transform-origin: center; animation: sparkPop_$i ${durS}s ease-out infinite; }
+"@)
+
+        $boomY = $targetBaseY + 62 + $halfBadge
+        [void]$targetsSb.AppendLine("  <g transform=""translate($bx, $targetBaseY)"">")
+        [void]$targetsSb.AppendLine("    <g class=""t-drop-$i"">")
+        [void]$targetsSb.AppendLine("      <rect width=""$badgeSize"" height=""$badgeSize"" rx=""8"" fill=""$badgeBg"" stroke=""$badgeBorder"" stroke-width=""1.2""/>")
+        [void]$targetsSb.AppendLine("      $iconXml")
+        [void]$targetsSb.AppendLine("      <text class=""t-lbl"" x=""$halfBadge"" y=""57"" text-anchor=""middle"">$($item.label)</text>")
+        [void]$targetsSb.AppendLine("    </g>")
+        [void]$targetsSb.AppendLine("  </g>")
+        # 4-pixel pastel explosion burst at hit point
+        [void]$targetsSb.AppendLine("  <g transform=""translate($cx, $boomY)"">")
+        [void]$targetsSb.AppendLine("    <g class=""t-boom-$i"">")
+        [void]$targetsSb.AppendLine("      <rect x=""-14"" y=""-14"" width=""5"" height=""5"" fill=""$($t.cyan)""/>")
+        [void]$targetsSb.AppendLine("      <rect x=""9"" y=""-14"" width=""5"" height=""5"" fill=""$($t.ink)""/>")
+        [void]$targetsSb.AppendLine("      <rect x=""-14"" y=""9"" width=""5"" height=""5"" fill=""$($t.blue)""/>")
+        [void]$targetsSb.AppendLine("      <rect x=""9"" y=""9"" width=""5"" height=""5"" fill=""$($t.cyan)""/>")
+        [void]$targetsSb.AppendLine("    </g>")
+        [void]$targetsSb.AppendLine("  </g>")
     }
 
     return @"
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 166" width="880" height="166" role="img" aria-label="cthanhdev Official Tech Stack 2-Sided Flip ($ThemeName)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" width="880" height="270" role="img" aria-label="cthanhdev Tech Stack Space Shooter ($ThemeName)">
   <defs>
     <style>
       .bg { fill: $($t.inset); }
@@ -1001,60 +1073,82 @@ function Build-TechStackSvg {
       .sep-line { stroke: $($t.border); stroke-width: 1; }
       .corner { fill: none; stroke: $($t.cyan); stroke-width: 2; }
       .title { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: $($t.muted); letter-spacing: 0.04em; }
-      .stack-lbl { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 700; fill: $($t.muted); letter-spacing: 0.06em; animation: lblPulse ${durS}s ease-in-out infinite; }
-      .flip-wrap { transform-box: fill-box; transform-origin: center; animation: twoSideFlip ${durS}s ease-in-out infinite; }
-      .face-front { opacity: 1; animation: showFront ${durS}s steps(1, end) infinite; }
-      .face-back  { opacity: 0; animation: showBack  ${durS}s steps(1, end) infinite; }
-      @keyframes twoSideFlip {
-        0%    { transform: scaleX(1) translateY(0px); }
-        3.5%  { transform: scaleX(0.03) translateY(-4px); }
-        7%    { transform: scaleX(1) translateY(-2px); }
-        15%   { transform: scaleX(1) translateY(-2px); }
-        18.5% { transform: scaleX(0.03) translateY(-4px); }
-        22%   { transform: scaleX(1) translateY(0px); }
-        100%  { transform: scaleX(1) translateY(0px); }
+      .hud { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.5px; fill: $($t.cyan); font-weight: 700; letter-spacing: 0.06em; }
+      .t-lbl { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8.5px; font-weight: 700; fill: $($t.muted); letter-spacing: 0.06em; }
+      .star { opacity: 0.3; animation: twinkle 2.4s ease-in-out infinite; }
+      .ship-lane { animation: shipMove ${durS}s ease-in-out infinite; }
+      .laser-bolt { animation: laserFire 1.0s linear infinite; }
+      .thruster { animation: thrust 0.28s steps(2, end) infinite; }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.18; }
+        50% { opacity: 0.72; }
       }
-      @keyframes showFront {
-        0%    { opacity: 1; }
-        3.5%  { opacity: 0; }
-        18.5% { opacity: 1; }
-        100%  { opacity: 1; }
+      @keyframes shipMove {
+        0% { transform: translateX(88px); }
+$($shipKfSb.ToString().TrimEnd())
+        100% { transform: translateX(88px); }
       }
-      @keyframes showBack {
-        0%    { opacity: 0; }
-        3.5%  { opacity: 1; }
-        18.5% { opacity: 0; }
-        100%  { opacity: 0; }
+      @keyframes laserFire {
+        0%, 36% { transform: translateY(0px); opacity: 0; }
+        40%     { transform: translateY(0px); opacity: 1; }
+        60%     { transform: translateY(-96px); opacity: 1; }
+        64%, 100% { transform: translateY(-102px); opacity: 0; }
       }
-      @keyframes lblPulse {
-        0%    { fill: $($t.muted); }
-        4%    { fill: $($t.cyan); }
-        18%   { fill: $($t.ink); }
-        24%   { fill: $($t.muted); }
-        100%  { fill: $($t.muted); }
+      @keyframes thrust {
+        0% { transform: scaleY(0.7); opacity: 0.65; }
+        100% { transform: scaleY(1.25); opacity: 1; }
       }
+$($cssAnimSb.ToString().TrimEnd())
       @media (prefers-reduced-motion: reduce) {
-        .flip-wrap, .face-front, .face-back, .stack-lbl { animation: none; transform: none; }
-        .face-front { opacity: 1; }
-        .face-back  { opacity: 0; }
+        .ship-lane { animation: none; transform: translateX(440px); }
+        .laser-bolt, .star, .thruster { animation: none; opacity: 0; }
+        .star { opacity: 0.3; }
+        .t-drop-0, .t-drop-1, .t-drop-2, .t-drop-3, .t-drop-4, .t-drop-5, .t-drop-6, .t-drop-7, .t-drop-8 { animation: none; transform: translateY(20px); opacity: 1; }
+        .t-boom-0, .t-boom-1, .t-boom-2, .t-boom-3, .t-boom-4, .t-boom-5, .t-boom-6, .t-boom-7, .t-boom-8 { animation: none; opacity: 0; }
       }
     </style>
   </defs>
 
-  <rect class="bg" width="880" height="166" rx="4"/>
+  <rect class="bg" width="880" height="270" rx="4"/>
   <rect class="bar" x="0.5" y="0.5" width="879" height="34" rx="4"/>
   <rect class="bar" x="0.5" y="18" width="879" height="16"/>
   <line class="sep-line" x1="0" y1="34" x2="880" y2="34"/>
-  <rect class="border" x="0.5" y="0.5" width="879" height="165" rx="4"/>
-  <path class="corner" d="M12 2 H2 V12 M868 2 H878 V12 M2 154 V164 H12 M878 154 V164 H868"/>
+  <rect class="border" x="0.5" y="0.5" width="879" height="269" rx="4"/>
+  <path class="corner" d="M12 2 H2 V12 M868 2 H878 V12 M2 258 V268 H12 M878 258 V268 H868"/>
 
-  <rect x="16" y="13" width="7" height="7" rx="1" fill="$red"/>
-  <rect x="28" y="13" width="7" height="7" rx="1" fill="$amber"/>
+  <!-- Header bar -->
+  <rect x="16" y="13" width="7" height="7" rx="1" fill="$($t.red)"/>
+  <rect x="28" y="13" width="7" height="7" rx="1" fill="$($t.amber)"/>
   <rect x="40" y="13" width="7" height="7" rx="1" fill="$($t.green)"/>
-  <text class="title" x="62" y="21">SYS://TECH_STACK.SVG $CH_MIDDOT OFFICIAL SKILL-ICONS $CH_MIDDOT 2-SIDED FLIP (9.0s)</text>
-  <text class="title" x="860" y="21" text-anchor="end">THEME: $themeUpper</text>
+  <text class="title" x="62" y="21">cthanhdev@quantum:~/arcade$ ./stack_invaders --source=coloured-icons</text>
+  <text class="hud" x="760" y="21" text-anchor="end">WAVE: 01 $CH_MIDDOT SCORE: 0900</text>
+  <text class="title" x="860" y="21" text-anchor="end">$themeUpper</text>
 
-$($tilesSb.ToString().TrimEnd())
+  <!-- Twinkling pixel stars -->
+$($starsSb.ToString().TrimEnd())
+
+  <!-- Subtle bottom floor guide line -->
+  <line class="sep-line" x1="28" y1="252" x2="852" y2="252" stroke-dasharray="4 6" opacity="0.5"/>
+
+  <!-- Falling coloured-icons targets + pixel bursts -->
+$($targetsSb.ToString().TrimEnd())
+
+  <!-- Player pixel fighter ship + synced nose laser -->
+  <g transform="translate(0, 224)">
+    <g class="ship-lane">
+      <!-- Laser bolt firing straight from nose cannon -->
+      <rect class="laser-bolt" x="-2" y="-14" width="4" height="16" rx="1" fill="$laserCol" stroke="$laserGlow" stroke-width="0.8"/>
+      <!-- Fighter ship sprite (pixel art, pastel sky-blue & white) -->
+      <rect x="-2" y="-12" width="4" height="8" fill="$shipBody"/>
+      <rect x="-6" y="-6" width="12" height="10" fill="$shipBody"/>
+      <rect x="-14" y="0" width="28" height="8" fill="$shipWing"/>
+      <rect x="-18" y="4" width="6" height="8" fill="$shipBody"/>
+      <rect x="12" y="4" width="6" height="8" fill="$shipBody"/>
+      <rect x="-3" y="-2" width="6" height="5" fill="$($t.inset)"/>
+      <!-- Engine thruster flame -->
+      <rect class="thruster" x="-4" y="10" width="8" height="9" rx="1" fill="$($t.cyan)"/>
+    </g>
+  </g>
 </svg>
 "@
 }

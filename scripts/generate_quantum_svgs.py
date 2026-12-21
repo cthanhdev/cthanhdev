@@ -273,7 +273,7 @@ def build_circuit_svg(theme_name: str) -> str:
   <line class="wire-active wire-q1" x1="88" y1="101" x2="738" y2="101"/>
   <rect class="gate-h" x="218" y="37" width="36" height="36" rx="2"/>
   <text class="lbl" x="236" y="60" text-anchor="middle" fill="{t['cyan']}" font-weight="700">H</text>
-  <text class="sub" x="236" y="29" text-anchor="middle" fill="{t['cyan']}">SUPERPOS</text>
+  <text class="sub" x="236" y="86" text-anchor="middle" fill="{t['cyan']}">SUPERPOS</text>
   <line class="cnot-line" x1="398" y1="55" x2="398" y2="101"/>
   <line class="cnot-pulse" x1="398" y1="55" x2="398" y2="101"/>
   <circle cx="398" cy="55" r="5" fill="{t['violet']}"{vf}/>
