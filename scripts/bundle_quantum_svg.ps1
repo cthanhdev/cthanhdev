@@ -22,8 +22,9 @@ function Scope-SvgBlock {
     $vbMatch = [regex]::Match($raw, 'viewBox="([^"]+)"')
     $viewBox = if ($vbMatch.Success) { $vbMatch.Groups[1].Value } else { "0 0 $Width $Height" }
 
-    # Strip outer <svg ...> and </svg>
-    $inner = [regex]::Replace($raw, '^\s*<svg[^>]*>', '')
+    # Strip XML declaration / comments and outer <svg ...> / </svg>
+    $inner = [regex]::Replace($raw, '^\s*<\?xml[^>]*\?>\s*', '')
+    $inner = [regex]::Replace($inner, '^\s*<svg[^>]*>', '')
     $inner = [regex]::Replace($inner, '</svg>\s*$', '')
 
     # 1. Namespace all id="..." and matching url(#...) / href="#..."
@@ -92,7 +93,7 @@ function Build-UnifiedSvg {
     param([string]$ThemeName)
 
     $canvasBg = if ($ThemeName -eq "dark") { "#0F172A" } else { "#FFFFFF" }
-    $roxyPath = Join-Path $AssetsDir "roxy_character.svg"
+    $roxyPath = Join-Path $AssetsDir "witch_character_clean.svg"
 
     $sections = @(
         @{ name = "hero";      file = "quantum-hero-$ThemeName.svg";      x = 0;   y = 0;    w = 880; h = 288 }
