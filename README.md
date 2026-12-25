@@ -6,9 +6,9 @@
 <!-- 1. UNIFIED PROFILE SVG (Hero + Wave + Git Log + Roxy + Circuit + Stack + Education + Projects) -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/cthanhdev-profile-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/cthanhdev-profile-light.svg" />
-    <img src="./assets/cthanhdev-profile-dark.svg" alt="cthanhdev — Unified Quantum ASCII Profile" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cthanhdev-profile-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cthanhdev-profile-light.svg?v=2" />
+    <img src="./assets/cthanhdev-profile-dark.svg?v=2" alt="cthanhdev — Unified Quantum ASCII Profile" width="100%" />
   </picture>
 </div>
 
