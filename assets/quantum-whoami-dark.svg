@@ -50,29 +50,28 @@
   <circle class="head-dot" cx="28" cy="70" r="3.5" fill="#93C5FD"/>
   <text class="mono" x="60" y="74" fill="#E2E8F0">a1f9c2e</text>
   <text class="mono" x="120" y="74" fill="#7DD3FC" font-weight="600">(HEAD -&gt; main)</text>
-  <text class="mono" x="226" y="74" fill="#F8FAFC">Backend &amp; Data Engineer @ HCMCOU</text>
+  <text class="mono" x="222" y="74" fill="#F8FAFC">Java Backend (Data &amp; Security)</text>
   <circle cx="28" cy="98" r="3.5" fill="#BAE6FD"/>
   <text class="mono" x="60" y="102" fill="#E2E8F0">8b3d40a</text>
   <text class="mono" x="120" y="102" fill="#BAE6FD" font-weight="600">stack:</text>
-  <text class="mono" x="178" y="102" fill="#F8FAFC">Java · Spring Boot · SQL · PostgreSQL</text>
+  <text class="mono" x="174" y="102" fill="#F8FAFC">Java · SQL · PostgreSQL · Python</text>
   <circle cx="28" cy="126" r="3.5" fill="#BFDBFE"/>
   <text class="mono" x="60" y="130" fill="#E2E8F0">5e72a19</text>
-  <text class="mono" x="120" y="130" fill="#BFDBFE" font-weight="600">(data)</text>
-  <text class="mono" x="172" y="130" fill="#BFDBFE" font-weight="600">pipeline:</text>
-  <text class="mono" x="238" y="130" fill="#F8FAFC">Python ETL/ELT · Airflow · Kafka</text>
+  <text class="mono" x="120" y="130" fill="#BFDBFE" font-weight="600">(lab)</text>
+  <text class="mono" x="162" y="130" fill="#BFDBFE" font-weight="600">nckh:</text>
+  <text class="mono" x="208" y="130" fill="#F8FAFC">Quantum ML &amp; Quantum Security</text>
   <circle cx="44" cy="154" r="3.5" fill="#7DD3FC"/>
   <text class="mono" x="60" y="158" fill="#E2E8F0">3c19f04</text>
-  <text class="mono" x="120" y="158" fill="#7DD3FC" font-weight="600">devops:</text>
-  <text class="mono" x="178" y="158" fill="#94A3B8">Docker · GitHub Actions · Linux</text>
+  <text class="mono" x="120" y="158" fill="#7DD3FC" font-weight="600">ops:</text>
+  <text class="mono" x="174" y="158" fill="#94A3B8">Docker · GitHub · Linux · Bash</text>
   <circle cx="28" cy="182" r="3.5" fill="#93C5FD"/>
   <text class="mono" x="60" y="186" fill="#E2E8F0">2d84e1b</text>
   <text class="mono" x="120" y="186" fill="#93C5FD" font-weight="600">focus:</text>
-  <text class="mono" x="178" y="186" fill="#94A3B8">Clean arch &amp; query optimization</text>
+  <text class="mono" x="174" y="186" fill="#94A3B8">DSA · Java Core · Spring · Intern 2027</text>
   <circle cx="28" cy="210" r="3.5" fill="#E2E8F0"/>
   <text class="mono" x="60" y="214" fill="#E2E8F0">0c61b90</text>
-  <text class="mono" x="120" y="214" fill="#93C5FD" font-weight="600">(init)</text>
-  <text class="mono" x="172" y="214" fill="#E2E8F0" font-weight="600">motto:</text>
-  <text class="mono" x="238" y="214" fill="#7DD3FC">&quot;Clean systems, sharp pixels.&quot;</text>
+  <text class="mono" x="120" y="214" fill="#E2E8F0" font-weight="600">motto:</text>
+  <text class="mono" x="174" y="214" fill="#7DD3FC">&quot;Secure backends, clean data, quantum curiosity.&quot;</text>
 
   <line class="sep-line" x1="20" y1="231" x2="520" y2="231" stroke-dasharray="4 4"/>
   <text class="prompt" x="20" y="250">cthanhdev@quantum:~$</text>

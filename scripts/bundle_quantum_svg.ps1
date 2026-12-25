@@ -97,13 +97,12 @@ function Build-UnifiedSvg {
 
     $sections = @(
         @{ name = "hero";      file = "quantum-hero-$ThemeName.svg";      x = 0;   y = 0;    w = 880; h = 288 }
-        @{ name = "wave1";     file = "quantum-wave-$ThemeName.svg";      x = 0;   y = 298;  w = 880; h = 42  }
-        @{ name = "whoami";    file = "quantum-whoami-$ThemeName.svg";    x = 0;   y = 350;  w = 576; h = 282 }
-        @{ name = "circuit";   file = "quantum-circuit-$ThemeName.svg";   x = 0;   y = 642;  w = 880; h = 140 }
-        @{ name = "techstack"; file = "quantum-techstack-$ThemeName.svg"; x = 0;   y = 792;  w = 880; h = 270 }
-        @{ name = "education"; file = "quantum-education-$ThemeName.svg"; x = 0;   y = 1072; w = 880; h = 250 }
-        @{ name = "projects";  file = "quantum-projects-$ThemeName.svg";  x = 0;   y = 1332; w = 880; h = 330 }
-        @{ name = "wave2";     file = "quantum-wave-$ThemeName.svg";      x = 0;   y = 1672; w = 880; h = 42  }
+        @{ name = "whoami";    file = "quantum-whoami-$ThemeName.svg";    x = 0;   y = 298;  w = 576; h = 282 }
+        @{ name = "circuit";   file = "quantum-circuit-$ThemeName.svg";   x = 0;   y = 590;  w = 880; h = 140 }
+        @{ name = "techstack"; file = "quantum-techstack-$ThemeName.svg"; x = 0;   y = 740;  w = 880; h = 270 }
+        @{ name = "education"; file = "quantum-education-$ThemeName.svg"; x = 0;   y = 1020; w = 880; h = 250 }
+        @{ name = "projects";  file = "quantum-projects-$ThemeName.svg";  x = 0;   y = 1280; w = 880; h = 330 }
+        @{ name = "wave2";     file = "quantum-wave-$ThemeName.svg";      x = 0;   y = 1620; w = 880; h = 42  }
     )
 
     $sb = New-Object System.Text.StringBuilder
@@ -116,13 +115,13 @@ function Build-UnifiedSvg {
     }
 
     # Embed Roxy Migurdia pixel vector art seamlessly beside the Git Log Terminal
-    $roxyBlock = Scope-SvgBlock -FilePath $roxyPath -Prefix "roxy" -X 602 -Y 350 -Width 258 -Height 282
+    $roxyBlock = Scope-SvgBlock -FilePath $roxyPath -Prefix "roxy" -X 602 -Y 298 -Width 258 -Height 282
     [void]$sb.AppendLine("  <!-- SECTION: roxy_character -->")
     [void]$sb.AppendLine($roxyBlock)
 
     $svg = @"
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1714" width="880" height="1714" role="img" aria-label="cthanhdev — Unified Quantum ASCII Profile ($ThemeName)">
-  <rect width="880" height="1714" fill="$canvasBg" rx="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1662" width="880" height="1662" role="img" aria-label="cthanhdev — Unified Quantum ASCII Profile ($ThemeName)">
+  <rect width="880" height="1662" fill="$canvasBg" rx="6"/>
 $($sb.ToString().TrimEnd())
 </svg>
 "@

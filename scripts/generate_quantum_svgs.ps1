@@ -272,7 +272,7 @@ function Build-HeroSvg {
     $durLabel = $DurationS.ToString("0.0", $inv)
     $metaLeft = Escape-Xml "SYS://BLOCH_SPHERE_3D.SVG $CH_MIDDOT |$CH_PSI$CH_RANG = cos($CH_THETA/2)|0$CH_RANG + e^(i$CH_PHI)sin($CH_THETA/2)|1$CH_RANG"
     $metaRight = Escape-Xml "THEME: $themeUpper $CH_MIDDOT ${Frames}F / ${durLabel}s"
-    $tagText = Escape-Xml "[ JAVA $CH_OPLUS SPRING BOOT $CH_OPLUS SQL $CH_OPLUS DATA ]"
+    $tagText = Escape-Xml "[ JAVA $CH_OPLUS DATA $CH_OPLUS SECURITY $CH_OPLUS QUANTUM ]"
     $statusText = Escape-Xml "$CH_BULLET PULSE: ONLINE  |  WAVE: $WAVE_LEGEND INTERFERENCE"
 
     return @"
@@ -316,7 +316,7 @@ function Build-HeroSvg {
 $wordmarkXml
 
   <text class="tag" x="318" y="156">$tagText</text>
-  <text class="sub" x="318" y="180">cthanhdev // Backend &amp; Data Engineer $CH_MIDDOT HCMCOU</text>
+  <text class="sub" x="318" y="180">cthanhdev // Java Backend $CH_MIDDOT Quantum ML &amp; Security Research</text>
 
   <rect class="pill-bg" x="318" y="198" width="328" height="26" rx="2"/>
   <text class="status" x="330" y="215">$statusText</text>
@@ -499,12 +499,12 @@ function Build-WhoamiSvg {
     # 6 git commit entries styled like `git log --graph --oneline --decorate`
     # Using SVG lines + circles for a razor-sharp git graph rail (zero font jitter)
     $commits = @(
-        @{ hash = "a1f9c2e"; ref = "(HEAD -> main)"; type = "feat:";     msg = "Backend & Data Engineer @ HCMCOU";     y = 74;  col = 0; dot = $t.cyan;   msgCol = $t.ink },
-        @{ hash = "8b3d40a"; ref = "";               type = "stack:";    msg = "Java $CH_MIDDOT Spring Boot $CH_MIDDOT SQL $CH_MIDDOT PostgreSQL"; y = 102; col = 0; dot = $t.blue;   msgCol = $t.ink },
-        @{ hash = "5e72a19"; ref = "(data)";         type = "pipeline:"; msg = "Python ETL/ELT $CH_MIDDOT Airflow $CH_MIDDOT Kafka";     y = 130; col = 0; dot = $t.violet; msgCol = $t.ink },
-        @{ hash = "3c19f04"; ref = "";               type = "devops:";   msg = "Docker $CH_MIDDOT GitHub Actions $CH_MIDDOT Linux";        y = 158; col = 1; dot = $t.green;  msgCol = $t.muted },
-        @{ hash = "2d84e1b"; ref = "";               type = "focus:";    msg = "Clean arch & query optimization";      y = 186; col = 0; dot = $t.cyan;   msgCol = $t.muted },
-        @{ hash = "0c61b90"; ref = "(init)";         type = "motto:";    msg = """Clean systems, sharp pixels.""";       y = 214; col = 0; dot = $amber;    msgCol = $t.green }
+        @{ hash = "a1f9c2e"; ref = "(HEAD -> main)"; type = "";      msg = "Java Backend (Data & Security)";          y = 74;  col = 0; dot = $t.cyan;   msgCol = $t.ink },
+        @{ hash = "8b3d40a"; ref = "";               type = "stack:"; msg = "Java $CH_MIDDOT SQL $CH_MIDDOT PostgreSQL $CH_MIDDOT Python"; y = 102; col = 0; dot = $t.blue;   msgCol = $t.ink },
+        @{ hash = "5e72a19"; ref = "(lab)";          type = "nckh:";  msg = "Quantum ML & Quantum Security";           y = 130; col = 0; dot = $t.violet; msgCol = $t.ink },
+        @{ hash = "3c19f04"; ref = "";               type = "ops:";   msg = "Docker $CH_MIDDOT GitHub $CH_MIDDOT Linux $CH_MIDDOT Bash"; y = 158; col = 1; dot = $t.green;  msgCol = $t.muted },
+        @{ hash = "2d84e1b"; ref = "";               type = "focus:"; msg = "DSA $CH_MIDDOT Java Core $CH_MIDDOT Spring $CH_MIDDOT Intern 2027"; y = 186; col = 0; dot = $t.cyan;   msgCol = $t.muted },
+        @{ hash = "0c61b90"; ref = "";               type = "motto:"; msg = """Secure backends, clean data, quantum curiosity."""; y = 214; col = 0; dot = $amber;    msgCol = $t.green }
     )
 
     $rowSb = New-Object System.Text.StringBuilder
@@ -523,21 +523,21 @@ function Build-WhoamiSvg {
         if ($c.ref) {
             $refEsc = Escape-Xml $c.ref
             $msgX = $tx + 60
-            $refColor = if ($c.ref -match "HEAD") { $t.green } elseif ($c.ref -match "data") { $t.violet } else { $t.cyan }
+            $refColor = if ($c.ref -match "HEAD") { $t.green } else { $t.violet }
             if ($c.ref -match "HEAD") {
                 [void]$rowSb.AppendLine("  <text class=""mono"" x=""$msgX"" y=""$($c.y)"" fill=""$refColor"" font-weight=""600"">$refEsc</text>")
-                $bodyX = $msgX + 106
+                $bodyX = $msgX + 102
                 [void]$rowSb.AppendLine("  <text class=""mono"" x=""$bodyX"" y=""$($c.y)"" fill=""$($c.msgCol)"">$msgEsc</text>")
             } else {
                 [void]$rowSb.AppendLine("  <text class=""mono"" x=""$msgX"" y=""$($c.y)"" fill=""$refColor"" font-weight=""600"">$refEsc</text>")
-                $bodyX = $msgX + 52
+                $bodyX = $msgX + 42
                 [void]$rowSb.AppendLine("  <text class=""mono"" x=""$bodyX"" y=""$($c.y)"" fill=""$($c.dot)"" font-weight=""600"">$typeEsc</text>")
-                $valX = $bodyX + 66
+                $valX = $bodyX + 46
                 [void]$rowSb.AppendLine("  <text class=""mono"" x=""$valX"" y=""$($c.y)"" fill=""$($c.msgCol)"">$msgEsc</text>")
             }
         } else {
             $typeX = $tx + 60
-            $valX  = $typeX + 58
+            $valX  = $typeX + 54
             [void]$rowSb.AppendLine("  <text class=""mono"" x=""$typeX"" y=""$($c.y)"" fill=""$($c.dot)"" font-weight=""600"">$typeEsc</text>")
             [void]$rowSb.AppendLine("  <text class=""mono"" x=""$valX"" y=""$($c.y)"" fill=""$($c.msgCol)"">$msgEsc</text>")
         }
@@ -617,7 +617,7 @@ function Build-EducationSvg {
     $logoMatch   = [regex]::Match($origEduRaw, '(<path fill="#003cd6" d="[^"]+"/>)')
     $logoPathXml = if ($logoMatch.Success) { $logoMatch.Groups[1].Value } else { "" }
 
-    # Build 20-segment discrete pixel GPA bar (2.67 / 4.0 = 66.75% -> 13 full + 1 cyan active block)
+    # Build 20-segment discrete pixel GPA bar (2.70 / 4.0 = 67.50% -> 13 full + 1 cyan active block)
     $segSb = New-Object System.Text.StringBuilder
     $segCount = 20
     $segW = 11
@@ -709,20 +709,20 @@ function Build-EducationSvg {
     <!-- Career Goals Pixel Chips -->
     <text class="lbl" x="0" y="175">FOCUS</text>
     <g transform="translate(116, 160)">
-      <rect width="84" height="22" rx="2" fill="$($t.card)" stroke="$($t.cyan)" stroke-width="1"/>
+      <rect width="112" height="22" rx="2" fill="$($t.card)" stroke="$($t.cyan)" stroke-width="1"/>
       <rect x="8" y="8" width="6" height="6" rx="1" fill="$($t.cyan)"/>
-      <text class="chip-text" x="20" y="15" fill="$($t.ink)">BACKEND</text>
+      <text class="chip-text" x="20" y="15" fill="$($t.ink)">JAVA BACKEND</text>
 
-      <g transform="translate(92, 0)">
-        <rect width="122" height="22" rx="2" fill="$($t.card)" stroke="$($t.green)" stroke-width="1"/>
+      <g transform="translate(120, 0)">
+        <rect width="134" height="22" rx="2" fill="$($t.card)" stroke="$($t.green)" stroke-width="1"/>
         <rect x="8" y="8" width="6" height="6" rx="1" fill="$($t.green)"/>
-        <text class="chip-text" x="20" y="15" fill="$($t.ink)">DATA ENGINEER</text>
+        <text class="chip-text" x="20" y="15" fill="$($t.ink)">DATA &amp; SECURITY</text>
       </g>
 
-      <g transform="translate(222, 0)">
-        <rect width="78" height="22" rx="2" fill="$($t.card)" stroke="$($t.violet)" stroke-width="1"/>
+      <g transform="translate(262, 0)">
+        <rect width="104" height="22" rx="2" fill="$($t.card)" stroke="$($t.violet)" stroke-width="1"/>
         <rect x="8" y="8" width="6" height="6" rx="1" fill="$($t.violet)"/>
-        <text class="chip-text" x="20" y="15" fill="$($t.ink)">DEVOPS</text>
+        <text class="chip-text" x="20" y="15" fill="$($t.ink)">QUANTUM ML</text>
       </g>
     </g>
   </g>
@@ -740,7 +740,7 @@ function Build-EducationSvg {
 
     <text class="gpa-num" x="20" y="74">2.70</text>
     <text class="muted" x="116" y="70" font-size="14">/ 4.0</text>
-    <text class="val" x="280" y="70" text-anchor="end" fill="$($t.cyan)" font-weight="700" font-size="14">67.00%</text>
+    <text class="val" x="280" y="70" text-anchor="end" fill="$($t.cyan)" font-weight="700" font-size="14">67.50%</text>
 
     <!-- 20-block segmented pixel GPA bar -->
 $($segSb.ToString().TrimEnd())
@@ -766,44 +766,36 @@ function Build-ProjectsSvg {
 
     $projects = @(
         @{
-            x = 20; y = 74; dashed = $false; active = $true
-            perm = "drwxr-xr-x"; name = "quantum-ascii-readme"
-            branch = "main"; branchCol = $t.green
-            status = "ACTIVE"; statusCol = $t.green
-            desc1 = "Procedural 3D Bloch Sphere, Bell-state circuit"
-            desc2 = "and ASCII/pixel SVG pack (zero JS)."
-            lang = "SVG / PS1"; langCol = $t.cyan
-            tag1 = "ASCII"; tag2 = "SVG"; accent = $t.cyan
+            x = 20; y = 74; dashed = $true; active = $false
+            perm = "drwx------"; name = "[ADD_PROJECT_SLOT]"
+            status = "OPEN"; statusCol = $t.muted
+            desc1 = "Java Backend / Spring Boot service slot."
+            desc2 = "REST API, clean architecture & PostgreSQL."
+            footer = "git checkout -b feat/java-backend"
         },
         @{
-            x = 448; y = 74; dashed = $false; active = $false
-            perm = "drwxr-xr-x"; name = "spring-backend-api"
-            branch = "feat/api"; branchCol = $t.cyan
-            status = "BUILDING"; statusCol = $amber
-            desc1 = "RESTful backend service built with Spring Boot,"
-            desc2 = "PostgreSQL schema design & Docker Compose."
-            lang = "Java"; langCol = $orange
-            tag1 = "SPRING"; tag2 = "DOCKER"; accent = $t.blue
+            x = 448; y = 74; dashed = $true; active = $false
+            perm = "drwx------"; name = "[ADD_PROJECT_SLOT]"
+            status = "OPEN"; statusCol = $t.muted
+            desc1 = "Data & SQL engineering project slot."
+            desc2 = "Schema design, indexing & query tuning."
+            footer = "git checkout -b feat/data-sql"
         },
         @{
-            x = 20; y = 186; dashed = $false; active = $false
-            perm = "drwxr-xr-x"; name = "python-etl-pipeline"
-            branch = "data/etl"; branchCol = $t.violet
-            status = "LAB"; statusCol = $t.violet
-            desc1 = "Batch ETL/ELT workflow automating extraction,"
-            desc2 = "transformation & loading into PostgreSQL."
-            lang = "Python"; langCol = $t.blue
-            tag1 = "ETL"; tag2 = "AIRFLOW"; accent = $t.violet
+            x = 20; y = 186; dashed = $true; active = $false
+            perm = "drwx------"; name = "[ADD_PROJECT_SLOT]"
+            status = "OPEN"; statusCol = $t.muted
+            desc1 = "Application & API security lab slot."
+            desc2 = "Auth, encryption & secure backend design."
+            footer = "git checkout -b feat/security-lab"
         },
         @{
             x = 448; y = 186; dashed = $true; active = $false
             perm = "drwx------"; name = "[ADD_PROJECT_SLOT]"
-            branch = "planned"; branchCol = $t.muted
             status = "OPEN"; statusCol = $t.muted
-            desc1 = "Reserved slot for your next open-source repo,"
-            desc2 = "Kafka/Spark lab or Backend case study."
-            lang = "TBD"; langCol = $t.muted
-            tag1 = "EDIT"; tag2 = "SLOT"; accent = $t.border
+            desc1 = "Quantum ML & Quantum Security (NCKH) slot."
+            desc2 = "Student research experiments & notebooks."
+            footer = "git checkout -b research/quantum-ml"
         }
     )
 
@@ -813,38 +805,17 @@ function Build-ProjectsSvg {
         $nameEsc = Escape-Xml $p.name
         $desc1Esc = Escape-Xml $p.desc1
         $desc2Esc = Escape-Xml $p.desc2
-        $branchEsc = Escape-Xml $p.branch
-        $langEsc = Escape-Xml $p.lang
         $permEsc = Escape-Xml $p.perm
+        $footerEsc = Escape-Xml $p.footer
 
         [void]$cardSb.AppendLine("  <g transform=""translate($cx, $cy)"">")
-        if ($p.dashed) {
-            [void]$cardSb.AppendLine("    <rect width=""412"" height=""100"" rx=""3"" fill=""$($t.inset)"" stroke=""$($t.border)"" stroke-width=""1"" stroke-dasharray=""5 4""/>")
-            [void]$cardSb.AppendLine("    <text class=""perm"" x=""14"" y=""21"">$permEsc</text>")
-            [void]$cardSb.AppendLine("    <text class=""status-lbl"" x=""398"" y=""21"" text-anchor=""end"" fill=""$($p.statusCol)"">$($p.status)</text>")
-            [void]$cardSb.AppendLine("    <text class=""repo-name"" x=""14"" y=""42"" fill=""$($t.muted)"">+ $nameEsc</text>")
-            [void]$cardSb.AppendLine("    <text class=""desc"" x=""14"" y=""60"">$desc1Esc</text>")
-            [void]$cardSb.AppendLine("    <text class=""desc"" x=""14"" y=""74"">$desc2Esc</text>")
-            [void]$cardSb.AppendLine("    <text class=""meta"" x=""14"" y=""91"" fill=""$($t.muted)"">git checkout -b next-project</text>")
-        } else {
-            $dotCls = if ($p.active) { ' class="live-dot"' } else { "" }
-            [void]$cardSb.AppendLine("    <rect width=""412"" height=""100"" rx=""3"" fill=""$($t.card)"" stroke=""$($t.border)"" stroke-width=""1""/>")
-            [void]$cardSb.AppendLine("    <path d=""M8 1 H1 V8 M404 1 H411 V8 M1 92 V99 H8 M411 92 V99 H404"" fill=""none"" stroke=""$($p.accent)"" stroke-width=""1.5""/>")
-            [void]$cardSb.AppendLine("    <text class=""perm"" x=""14"" y=""20"">$permEsc</text>")
-            [void]$cardSb.AppendLine("    <rect$dotCls x=""332"" y=""13"" width=""6"" height=""6"" rx=""1"" fill=""$($p.statusCol)""/>")
-            [void]$cardSb.AppendLine("    <text class=""status-lbl"" x=""398"" y=""20"" text-anchor=""end"" fill=""$($p.statusCol)"">$($p.status)</text>")
-            [void]$cardSb.AppendLine("    <text class=""repo-name"" x=""14"" y=""40"" fill=""$($t.ink)"">./$nameEsc</text>")
-            [void]$cardSb.AppendLine("    <text class=""desc"" x=""14"" y=""57"">$desc1Esc</text>")
-            [void]$cardSb.AppendLine("    <text class=""desc"" x=""14"" y=""71"">$desc2Esc</text>")
-            # Bottom metadata row: language square + branch + mini tags
-            [void]$cardSb.AppendLine("    <rect x=""14"" y=""83"" width=""7"" height=""7"" rx=""1"" fill=""$($p.langCol)""/>")
-            [void]$cardSb.AppendLine("    <text class=""meta"" x=""26"" y=""90"" fill=""$($t.ink)"">$langEsc</text>")
-            [void]$cardSb.AppendLine("    <text class=""meta"" x=""112"" y=""90"" fill=""$($p.branchCol)"">git:$branchEsc</text>")
-            [void]$cardSb.AppendLine("    <rect x=""288"" y=""79"" width=""52"" height=""15"" rx=""2"" fill=""$($t.inset)"" stroke=""$($t.border)"" stroke-width=""1""/>")
-            [void]$cardSb.AppendLine("    <text class=""tag-txt"" x=""314"" y=""90"" text-anchor=""middle"" fill=""$($p.accent)"">$($p.tag1)</text>")
-            [void]$cardSb.AppendLine("    <rect x=""345"" y=""79"" width=""53"" height=""15"" rx=""2"" fill=""$($t.inset)"" stroke=""$($t.border)"" stroke-width=""1""/>")
-            [void]$cardSb.AppendLine("    <text class=""tag-txt"" x=""371"" y=""90"" text-anchor=""middle"" fill=""$($t.muted)"">$($p.tag2)</text>")
-        }
+        [void]$cardSb.AppendLine("    <rect width=""412"" height=""100"" rx=""3"" fill=""$($t.inset)"" stroke=""$($t.border)"" stroke-width=""1"" stroke-dasharray=""5 4""/>")
+        [void]$cardSb.AppendLine("    <text class=""perm"" x=""14"" y=""21"">$permEsc</text>")
+        [void]$cardSb.AppendLine("    <text class=""status-lbl"" x=""398"" y=""21"" text-anchor=""end"" fill=""$($p.statusCol)"">$($p.status)</text>")
+        [void]$cardSb.AppendLine("    <text class=""repo-name"" x=""14"" y=""42"" fill=""$($t.muted)"">+ $nameEsc</text>")
+        [void]$cardSb.AppendLine("    <text class=""desc"" x=""14"" y=""60"">$desc1Esc</text>")
+        [void]$cardSb.AppendLine("    <text class=""desc"" x=""14"" y=""74"">$desc2Esc</text>")
+        [void]$cardSb.AppendLine("    <text class=""meta"" x=""14"" y=""91"" fill=""$($t.muted)"">$footerEsc</text>")
         [void]$cardSb.AppendLine("  </g>")
     }
 
@@ -893,8 +864,8 @@ function Build-ProjectsSvg {
   <text class="title" x="860" y="21" text-anchor="end">THEME: $themeUpper</text>
 
   <!-- Linux directory summary line -->
-  <text class="sub-cmd" x="22" y="57">total 4 $CH_MIDDOT // FEATURED_PROJECTS $CH_MIDDOT HEAD $CH_ARROW main [ACTIVE: 3 | OPEN_SLOT: 1]</text>
-  <text class="sub-cmd" x="858" y="57" text-anchor="end" fill="$($t.cyan)">[EDIT PLACEHOLDERS IN GENERATOR]</text>
+  <text class="sub-cmd" x="22" y="57">total 4 $CH_MIDDOT // FEATURED_PROJECTS $CH_MIDDOT HEAD $CH_ARROW main [ACTIVE: 0 | OPEN_SLOTS: 4]</text>
+  <text class="sub-cmd" x="858" y="57" text-anchor="end" fill="$($t.cyan)">[READY FOR UPCOMING REPOS]</text>
 
 $($cardSb.ToString().TrimEnd())
 
@@ -969,7 +940,7 @@ function Build-TechStackSvg {
         @{ id = "postgres"; label = "PSQL";   file = "postgresql.svg"; vb = "0 0 256 264" }
         @{ id = "docker";   label = "DOCKER"; file = "docker.svg";     vb = "20.7 244.9 600.3 154.7" }
         @{ id = "github";   label = "GITHUB"; file = "github.svg";     vb = "0 0 98 96" }
-        @{ id = "linux";    label = "ARCH";   file = "archlinux.svg";  vb = "0 0 100 100" }
+        @{ id = "linux";    label = "LINUX";  file = "tux.svg";        vb = "0 0 256 256" }
         @{ id = "bash";     label = "BASH";   file = "bash.svg";       vb = "0 0 100 100" }
         @{ id = "vscode";   label = "VSCODE"; file = "vscode.svg";     vb = "0 0 128 128" }
     )

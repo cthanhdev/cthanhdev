@@ -70,20 +70,20 @@
     <!-- Career Goals Pixel Chips -->
     <text class="lbl" x="0" y="175">FOCUS</text>
     <g transform="translate(116, 160)">
-      <rect width="84" height="22" rx="2" fill="#152033" stroke="#93C5FD" stroke-width="1"/>
+      <rect width="112" height="22" rx="2" fill="#152033" stroke="#93C5FD" stroke-width="1"/>
       <rect x="8" y="8" width="6" height="6" rx="1" fill="#93C5FD"/>
-      <text class="chip-text" x="20" y="15" fill="#F8FAFC">BACKEND</text>
+      <text class="chip-text" x="20" y="15" fill="#F8FAFC">JAVA BACKEND</text>
 
-      <g transform="translate(92, 0)">
-        <rect width="122" height="22" rx="2" fill="#152033" stroke="#7DD3FC" stroke-width="1"/>
+      <g transform="translate(120, 0)">
+        <rect width="134" height="22" rx="2" fill="#152033" stroke="#7DD3FC" stroke-width="1"/>
         <rect x="8" y="8" width="6" height="6" rx="1" fill="#7DD3FC"/>
-        <text class="chip-text" x="20" y="15" fill="#F8FAFC">DATA ENGINEER</text>
+        <text class="chip-text" x="20" y="15" fill="#F8FAFC">DATA &amp; SECURITY</text>
       </g>
 
-      <g transform="translate(222, 0)">
-        <rect width="78" height="22" rx="2" fill="#152033" stroke="#BFDBFE" stroke-width="1"/>
+      <g transform="translate(262, 0)">
+        <rect width="104" height="22" rx="2" fill="#152033" stroke="#BFDBFE" stroke-width="1"/>
         <rect x="8" y="8" width="6" height="6" rx="1" fill="#BFDBFE"/>
-        <text class="chip-text" x="20" y="15" fill="#F8FAFC">DEVOPS</text>
+        <text class="chip-text" x="20" y="15" fill="#F8FAFC">QUANTUM ML</text>
       </g>
     </g>
   </g>
@@ -101,7 +101,7 @@
 
     <text class="gpa-num" x="20" y="74">2.70</text>
     <text class="muted" x="116" y="70" font-size="14">/ 4.0</text>
-    <text class="val" x="280" y="70" text-anchor="end" fill="#93C5FD" font-weight="700" font-size="14">67.00%</text>
+    <text class="val" x="280" y="70" text-anchor="end" fill="#93C5FD" font-weight="700" font-size="14">67.50%</text>
 
     <!-- 20-block segmented pixel GPA bar -->
     <rect x="20" y="96" width="11" height="14" rx="1" fill="#93C5FD"/>

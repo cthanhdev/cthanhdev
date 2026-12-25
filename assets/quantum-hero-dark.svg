@@ -137,8 +137,8 @@
   <rect x="813" y="101" width="10" height="10" rx="1" fill="#93C5FD"/>
   <rect x="802" y="112" width="10" height="10" rx="1" fill="#93C5FD"/>
 
-  <text class="tag" x="318" y="156">[ JAVA ⊕ SPRING BOOT ⊕ SQL ⊕ DATA ]</text>
-  <text class="sub" x="318" y="180">cthanhdev // Backend &amp; Data Engineer · HCMCOU</text>
+  <text class="tag" x="318" y="156">[ JAVA ⊕ DATA ⊕ SECURITY ⊕ QUANTUM ]</text>
+  <text class="sub" x="318" y="180">cthanhdev // Java Backend · Quantum ML &amp; Security Research</text>
 
   <rect class="pill-bg" x="318" y="198" width="328" height="26" rx="2"/>
   <text class="status" x="330" y="215">● PULSE: ONLINE  |  WAVE: ░▒▓█ INTERFERENCE</text>

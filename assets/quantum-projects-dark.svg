@@ -42,68 +42,44 @@
   <text class="title" x="860" y="21" text-anchor="end">THEME: DARK</text>
 
   <!-- Linux directory summary line -->
-  <text class="sub-cmd" x="22" y="57">total 4 · // FEATURED_PROJECTS · HEAD → main [ACTIVE: 3 | OPEN_SLOT: 1]</text>
-  <text class="sub-cmd" x="858" y="57" text-anchor="end" fill="#93C5FD">[EDIT PLACEHOLDERS IN GENERATOR]</text>
+  <text class="sub-cmd" x="22" y="57">total 4 · // FEATURED_PROJECTS · HEAD → main [ACTIVE: 0 | OPEN_SLOTS: 4]</text>
+  <text class="sub-cmd" x="858" y="57" text-anchor="end" fill="#93C5FD">[READY FOR UPCOMING REPOS]</text>
 
   <g transform="translate(20, 74)">
-    <rect width="412" height="100" rx="3" fill="#152033" stroke="#2A3A55" stroke-width="1"/>
-    <path d="M8 1 H1 V8 M404 1 H411 V8 M1 92 V99 H8 M411 92 V99 H404" fill="none" stroke="#93C5FD" stroke-width="1.5"/>
-    <text class="perm" x="14" y="20">drwxr-xr-x</text>
-    <rect class="live-dot" x="332" y="13" width="6" height="6" rx="1" fill="#7DD3FC"/>
-    <text class="status-lbl" x="398" y="20" text-anchor="end" fill="#7DD3FC">ACTIVE</text>
-    <text class="repo-name" x="14" y="40" fill="#F8FAFC">./quantum-ascii-readme</text>
-    <text class="desc" x="14" y="57">Procedural 3D Bloch Sphere, Bell-state circuit</text>
-    <text class="desc" x="14" y="71">and ASCII/pixel SVG pack (zero JS).</text>
-    <rect x="14" y="83" width="7" height="7" rx="1" fill="#93C5FD"/>
-    <text class="meta" x="26" y="90" fill="#F8FAFC">SVG / PS1</text>
-    <text class="meta" x="112" y="90" fill="#7DD3FC">git:main</text>
-    <rect x="288" y="79" width="52" height="15" rx="2" fill="#0B1220" stroke="#2A3A55" stroke-width="1"/>
-    <text class="tag-txt" x="314" y="90" text-anchor="middle" fill="#93C5FD">ASCII</text>
-    <rect x="345" y="79" width="53" height="15" rx="2" fill="#0B1220" stroke="#2A3A55" stroke-width="1"/>
-    <text class="tag-txt" x="371" y="90" text-anchor="middle" fill="#94A3B8">SVG</text>
+    <rect width="412" height="100" rx="3" fill="#0B1220" stroke="#2A3A55" stroke-width="1" stroke-dasharray="5 4"/>
+    <text class="perm" x="14" y="21">drwx------</text>
+    <text class="status-lbl" x="398" y="21" text-anchor="end" fill="#94A3B8">OPEN</text>
+    <text class="repo-name" x="14" y="42" fill="#94A3B8">+ [ADD_PROJECT_SLOT]</text>
+    <text class="desc" x="14" y="60">Java Backend / Spring Boot service slot.</text>
+    <text class="desc" x="14" y="74">REST API, clean architecture &amp; PostgreSQL.</text>
+    <text class="meta" x="14" y="91" fill="#94A3B8">git checkout -b feat/java-backend</text>
   </g>
   <g transform="translate(448, 74)">
-    <rect width="412" height="100" rx="3" fill="#152033" stroke="#2A3A55" stroke-width="1"/>
-    <path d="M8 1 H1 V8 M404 1 H411 V8 M1 92 V99 H8 M411 92 V99 H404" fill="none" stroke="#BAE6FD" stroke-width="1.5"/>
-    <text class="perm" x="14" y="20">drwxr-xr-x</text>
-    <rect x="332" y="13" width="6" height="6" rx="1" fill="#E2E8F0"/>
-    <text class="status-lbl" x="398" y="20" text-anchor="end" fill="#E2E8F0">BUILDING</text>
-    <text class="repo-name" x="14" y="40" fill="#F8FAFC">./spring-backend-api</text>
-    <text class="desc" x="14" y="57">RESTful backend service built with Spring Boot,</text>
-    <text class="desc" x="14" y="71">PostgreSQL schema design &amp; Docker Compose.</text>
-    <rect x="14" y="83" width="7" height="7" rx="1" fill="#BAE6FD"/>
-    <text class="meta" x="26" y="90" fill="#F8FAFC">Java</text>
-    <text class="meta" x="112" y="90" fill="#93C5FD">git:feat/api</text>
-    <rect x="288" y="79" width="52" height="15" rx="2" fill="#0B1220" stroke="#2A3A55" stroke-width="1"/>
-    <text class="tag-txt" x="314" y="90" text-anchor="middle" fill="#BAE6FD">SPRING</text>
-    <rect x="345" y="79" width="53" height="15" rx="2" fill="#0B1220" stroke="#2A3A55" stroke-width="1"/>
-    <text class="tag-txt" x="371" y="90" text-anchor="middle" fill="#94A3B8">DOCKER</text>
+    <rect width="412" height="100" rx="3" fill="#0B1220" stroke="#2A3A55" stroke-width="1" stroke-dasharray="5 4"/>
+    <text class="perm" x="14" y="21">drwx------</text>
+    <text class="status-lbl" x="398" y="21" text-anchor="end" fill="#94A3B8">OPEN</text>
+    <text class="repo-name" x="14" y="42" fill="#94A3B8">+ [ADD_PROJECT_SLOT]</text>
+    <text class="desc" x="14" y="60">Data &amp; SQL engineering project slot.</text>
+    <text class="desc" x="14" y="74">Schema design, indexing &amp; query tuning.</text>
+    <text class="meta" x="14" y="91" fill="#94A3B8">git checkout -b feat/data-sql</text>
   </g>
   <g transform="translate(20, 186)">
-    <rect width="412" height="100" rx="3" fill="#152033" stroke="#2A3A55" stroke-width="1"/>
-    <path d="M8 1 H1 V8 M404 1 H411 V8 M1 92 V99 H8 M411 92 V99 H404" fill="none" stroke="#BFDBFE" stroke-width="1.5"/>
-    <text class="perm" x="14" y="20">drwxr-xr-x</text>
-    <rect x="332" y="13" width="6" height="6" rx="1" fill="#BFDBFE"/>
-    <text class="status-lbl" x="398" y="20" text-anchor="end" fill="#BFDBFE">LAB</text>
-    <text class="repo-name" x="14" y="40" fill="#F8FAFC">./python-etl-pipeline</text>
-    <text class="desc" x="14" y="57">Batch ETL/ELT workflow automating extraction,</text>
-    <text class="desc" x="14" y="71">transformation &amp; loading into PostgreSQL.</text>
-    <rect x="14" y="83" width="7" height="7" rx="1" fill="#BAE6FD"/>
-    <text class="meta" x="26" y="90" fill="#F8FAFC">Python</text>
-    <text class="meta" x="112" y="90" fill="#BFDBFE">git:data/etl</text>
-    <rect x="288" y="79" width="52" height="15" rx="2" fill="#0B1220" stroke="#2A3A55" stroke-width="1"/>
-    <text class="tag-txt" x="314" y="90" text-anchor="middle" fill="#BFDBFE">ETL</text>
-    <rect x="345" y="79" width="53" height="15" rx="2" fill="#0B1220" stroke="#2A3A55" stroke-width="1"/>
-    <text class="tag-txt" x="371" y="90" text-anchor="middle" fill="#94A3B8">AIRFLOW</text>
+    <rect width="412" height="100" rx="3" fill="#0B1220" stroke="#2A3A55" stroke-width="1" stroke-dasharray="5 4"/>
+    <text class="perm" x="14" y="21">drwx------</text>
+    <text class="status-lbl" x="398" y="21" text-anchor="end" fill="#94A3B8">OPEN</text>
+    <text class="repo-name" x="14" y="42" fill="#94A3B8">+ [ADD_PROJECT_SLOT]</text>
+    <text class="desc" x="14" y="60">Application &amp; API security lab slot.</text>
+    <text class="desc" x="14" y="74">Auth, encryption &amp; secure backend design.</text>
+    <text class="meta" x="14" y="91" fill="#94A3B8">git checkout -b feat/security-lab</text>
   </g>
   <g transform="translate(448, 186)">
     <rect width="412" height="100" rx="3" fill="#0B1220" stroke="#2A3A55" stroke-width="1" stroke-dasharray="5 4"/>
     <text class="perm" x="14" y="21">drwx------</text>
     <text class="status-lbl" x="398" y="21" text-anchor="end" fill="#94A3B8">OPEN</text>
     <text class="repo-name" x="14" y="42" fill="#94A3B8">+ [ADD_PROJECT_SLOT]</text>
-    <text class="desc" x="14" y="60">Reserved slot for your next open-source repo,</text>
-    <text class="desc" x="14" y="74">Kafka/Spark lab or Backend case study.</text>
-    <text class="meta" x="14" y="91" fill="#94A3B8">git checkout -b next-project</text>
+    <text class="desc" x="14" y="60">Quantum ML &amp; Quantum Security (NCKH) slot.</text>
+    <text class="desc" x="14" y="74">Student research experiments &amp; notebooks.</text>
+    <text class="meta" x="14" y="91" fill="#94A3B8">git checkout -b research/quantum-ml</text>
   </g>
 
   <line class="sep-line" x1="20" y1="298" x2="860" y2="298" stroke-dasharray="4 4"/>
